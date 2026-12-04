@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="HYROX">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<title>HYROX Trainer</title>
+<style>
+:root{
+  --bg:#0b0b0b;--card:#141414;--card2:#1e1e1e;--line:#2c2c2c;--text:#f4f4f4;--mute:#9c9c9c;
+  --accent:#ffe100;--ink:#0b0b0b;--bad:#ff4d3d;--warn:#ff9f1a;
+  --cond:"Avenir Next Condensed","AvenirNextCondensed-Bold","Roboto Condensed","Arial Narrow",sans-serif-condensed,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom));min-height:100vh}
+#app{max-width:720px;margin:0 auto;padding:10px 14px 24px}
+h1,h2,h3,.cond{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0;line-height:1.05}
+h1{font-size:30px}
+h3{font-size:19px}
+.page-title{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:32px;line-height:1;margin:6px 0 10px;letter-spacing:.01em}
+.page-title::after{content:"";display:block;width:48px;height:4px;background:var(--accent);margin-top:7px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.35}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 10px;border-bottom:3px solid var(--accent);margin-bottom:12px}
+.brand{font-family:var(--cond);font-weight:800;font-size:25px;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.brand i{font-style:normal;color:var(--accent)}
+.brand small{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-weight:600;color:var(--mute);font-size:11px;letter-spacing:.08em;margin-top:4px}
+.badge{font-family:var(--cond);font-weight:800;text-transform:uppercase;background:var(--accent);color:var(--ink);padding:5px 10px;border-radius:4px;font-size:22px;line-height:1;text-align:center;letter-spacing:.02em;min-width:64px}
+.badge small{display:block;font-size:10px;letter-spacing:.08em;margin-top:2px}
+.badge.dim{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.wkline{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 7px;align-items:center;justify-content:center;text-align:center;flex:1}
+.wkline b{color:var(--text)}
+.wkline .hl{color:var(--accent)}
+.arrow{font-size:22px;line-height:1;padding:6px 12px}
+.tag{display:inline-block;padding:2px 7px;border-radius:3px;font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:12.5px;letter-spacing:.05em;background:var(--card2);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tag.y{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.tag.o{border-color:var(--warn);color:var(--warn)}
+.tag.w{background:#fff;border-color:#fff;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+.card.tint{border-left:5px solid var(--c,var(--accent))}
+.card.alert{border-left:5px solid var(--warn)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.w100{width:100%}
+.mute{color:var(--mute)}
+.small{font-size:12.5px}
+.btn{border:1px solid var(--line);background:var(--card2);padding:10px 14px;border-radius:8px;font-weight:700}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--ink);font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:17px}
+.btn.good{background:#fff;border-color:#fff;color:var(--ink);font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:17px}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.danger{color:var(--bad);border-color:rgba(255,77,61,.5)}
+.btn.on{outline:2px solid var(--accent)}
+.btn.big{padding:14px 16px;font-size:19px}
+.btn:active{transform:scale(.98)}
+.mini{border:1px solid var(--line);background:var(--card2);border-radius:6px;padding:4px 10px;font-size:12.5px}
+input[type=number],input[type=text],input[type=date],select,textarea{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;color-scheme:dark}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+textarea{min-height:70px;resize:vertical}
+label.f{display:block;font-size:12px;color:var(--mute);margin-bottom:3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+/* week strip */
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
+.dcell{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 2px 5px;text-align:center;position:relative;min-width:0}
+.dcell b{display:block;font-size:10.5px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.dcell .n{font-size:18px;font-weight:800;line-height:1.15;font-family:var(--cond)}
+.dcell .ab{display:block;font-size:11px;font-weight:800;color:var(--c);margin-top:1px;font-family:var(--cond);letter-spacing:.04em}
+.dcell.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.dcell.today .n{color:var(--accent)}
+.dcell.done{background:rgba(255,225,0,.10);border-color:rgba(255,225,0,.45)}
+.dcell.skipped{opacity:.45}
+.dcell .st{position:absolute;top:2px;right:4px;font-size:10px;color:var(--accent)}
+.dcell.skipped .st{color:var(--mute)}
+.today-link{display:flex;justify-content:flex-end;margin-top:6px}
+
+/* exercise */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.ss{border-left:3px solid var(--accent);padding-left:8px;margin:12px 0}
+.sslab{font-family:var(--cond);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:-4px}
+.ss .ex{margin:8px 0}
+.ex-h{display:flex;gap:10px;align-items:center}
+.ex-n{font-weight:800;font-size:17px;line-height:1.2}
+.ex-s{font-family:var(--cond);font-weight:800;font-size:17px;color:var(--accent);white-space:nowrap}
+.nt{text-transform:none}
+.ex-m{font-size:12px;color:var(--mute);margin-top:1px}
+.ib{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--mute);font:700 13px/1 Georgia,serif;font-style:italic;padding:0}
+.ib.on{border-color:var(--accent);color:var(--accent)}
+.inf{display:none;font-size:12.5px;color:var(--mute);margin-top:8px;padding:8px 10px;background:var(--card2);border-radius:8px}
+.inf.open{display:block}
+.inf b{color:var(--text)}
+.tgt{font-size:13px;margin-top:8px;color:var(--mute)}
+.tgt b{color:var(--accent);font-weight:800}
+.tgt.first{color:var(--warn)}
+.stn{flex:0 0 40px;height:40px;border-radius:6px;background:var(--accent);color:var(--ink);display:grid;place-items:center;position:relative}
+.stn svg{width:31px;height:31px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stn b{position:absolute;bottom:-7px;right:-7px;background:var(--ink);color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;font:800 11px/1 var(--cond);padding:2px 5px}
+.stn.run{background:#fff}
+.sets{margin-top:2px}
+.srow{display:flex;align-items:center;gap:8px;margin-top:9px}
+.inp{display:flex;flex-direction:column;align-items:center;width:76px}
+.inp.rp{width:62px}
+.inp input{text-align:center;font-weight:800;padding:8px 4px}
+.inp input.t::placeholder{color:rgba(255,225,0,.6);font-weight:700}
+.inp input.over{border-color:var(--bad);color:var(--bad)}
+.inp select{padding:8px 2px;text-align:center;text-align-last:center;font-weight:700;-webkit-appearance:none;appearance:none}
+.inp select.blank{color:var(--mute)}
+.inp small{font-size:10.5px;color:var(--mute);margin-top:2px;white-space:nowrap}
+.chip{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--card2);font-weight:800;display:grid;place-items:center;flex:0 0 42px;font-family:var(--cond);font-size:17px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.setlab{font-size:12.5px;color:var(--mute)}
+.exf{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:8px}
+details.wud{margin-top:8px}
+details.wud summary{font-size:12.5px;color:var(--mute);font-weight:700;cursor:pointer}
+.wu{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:8px;border:1px dashed #444;margin-top:6px;font-size:13.5px;width:100%;text-align:left;background:transparent}
+.wu .wb{width:20px;height:20px;border-radius:5px;border:2px solid #444;display:grid;place-items:center;font-size:12px;color:transparent;flex:0 0 20px}
+.wu.on{border-color:var(--accent);background:rgba(255,225,0,.05)}
+.wu.on .wb{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.wuhint{font-size:12px;color:var(--mute);margin-top:8px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;width:100%;text-align:left}
+.chk .box{flex:0 0 24px;height:24px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:transparent;margin-top:1px}
+.chk.on{background:rgba(255,225,0,.07);border-color:rgba(255,225,0,.4)}
+.chk.on .box{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.chk .t{font-weight:700}
+.chk .d{font-size:12.5px;color:var(--mute)}
+
+/* circuit */
+.circ{margin:14px 0}
+.circh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;background:var(--accent);color:var(--ink);padding:8px 12px;border-radius:8px;font-weight:700;font-size:13px}
+.circh .cond{font-size:20px;white-space:nowrap}
+.circ .sub{font-size:12.5px;color:var(--mute);margin:6px 2px 0}
+
+/* race clock */
+.rcsticky{position:sticky;top:0;z-index:6;background:var(--bg);padding:6px 0}
+.rcbar{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--accent);border-radius:10px;padding:8px 10px 8px 12px}
+.fhead .rcbar{margin-top:10px}
+.rct{font:800 30px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--accent);letter-spacing:-.01em}
+.rcs{font-size:12px;color:var(--mute);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcs b{color:var(--text)}
+.rcbar .btn{padding:10px 14px}
+.splits{margin-top:12px}
+.splits td:nth-child(2),.splits td:nth-child(3),.splits th:nth-child(2),.splits th:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
+.sumrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.sumrow div{background:var(--card2);border-radius:8px;padding:8px;text-align:center}
+.sumrow b{display:block;font:800 18px var(--cond);color:var(--accent)}
+.sumrow span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+
+/* focus */
+.fhead{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 8px}
+.fl{font-size:18px;color:var(--accent)}
+.fnav{display:flex;gap:8px;margin:16px 0 8px}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(11,11,11,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav .in{display:flex;width:100%;max-width:720px}
+nav button{flex:1;background:none;border:0;border-top:3px solid transparent;padding:8px 0 9px;color:var(--mute);font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;text-transform:uppercase;letter-spacing:.04em}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--accent);border-top-color:var(--accent)}
+
+/* rest timer */
+#timer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));background:var(--accent);color:var(--ink);border-radius:999px;padding:8px 10px 8px 18px;display:none;align-items:center;gap:12px;z-index:30;box-shadow:0 6px 24px rgba(0,0,0,.7);font-weight:800}
+#timer.show{display:flex}
+#timer .time{font:800 24px var(--mono);font-variant-numeric:tabular-nums;min-width:66px}
+#timer button{background:rgba(0,0,0,.15);border:0;color:var(--ink);border-radius:999px;padding:6px 11px;font-weight:800;font-size:13px}
+#timer.done{background:#fff}
+
+/* plan */
+.wk{padding:12px}
+.wk.cur{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.bar{height:6px;background:var(--card2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.blockh{margin:22px 2px 4px;font-family:var(--cond);font-size:18px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+
+/* charts + tables */
+.chart{width:100%;height:auto;display:block}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .ax{fill:var(--mute);font-size:10px}
+.chart .ln{fill:none;stroke:var(--accent);stroke-width:2.4}
+.chart .dot{fill:#fff}
+.chart .bar{fill:var(--accent)}
+.empty{color:var(--mute);font-size:13px;padding:14px 0;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 4px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+td input{padding:5px 6px;border-radius:6px;width:70px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{display:block;font:800 28px/1.1 var(--cond);color:var(--accent)}
+.stat span{font-size:12px;color:var(--mute)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+details>summary{font-family:var(--cond);font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+details[open]>summary{margin-bottom:8px;color:var(--accent)}
+details ul,details ol{margin:6px 0;padding-left:20px}
+details li{margin:4px 0}
+details.wud{background:none;border:0;padding:0;margin:8px 0 0}
+details.wud>summary{font-family:inherit;font-size:12.5px;text-transform:none;letter-spacing:0;color:var(--mute);font-weight:700}
+details.wud[open]>summary{margin-bottom:0;color:var(--mute)}
+.note{background:rgba(255,225,0,.07);border:1px solid rgba(255,225,0,.35);border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0}
+.note.cy{background:var(--card2);border-color:var(--line)}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
+.sw:last-child{border-bottom:0}
+.sw input[type=checkbox]{width:22px;height:22px;accent-color:#ffe100}
+.sec{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-size:14px;margin:18px 2px 0}
+@media (max-width:380px){.brand{font-size:21px}.inp{width:68px}.inp.rp{width:56px}.srow{gap:6px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="timer"><span class="time" id="timerTime">0:00</span><button data-act="timerAdd">+30s</button><button data-act="timerStop">Stop</button></div>
+<nav><div class="in" id="nav"></div></nav>
+
+<script>
+"use strict";
+const APPV='2026.12.04';
+/* ============================================================
+   PLAN DATA
+   ============================================================ */
+const START = new Date(2026, 10, 9);            // Mon Nov 9, 2026
+const FIRST_DI = 0;                              // first session is the Monday
+const DOW = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const BLOCKS = {1:'Base',2:'Strength & Speed',3:'Peak & Test'};
+const blockShort = b=>BLOCKS[b]||'Extension';
+const blockName = b=>`Block ${b} · ${blockShort(b)}`;
+
+const TYPES = {
+  LOWER:{label:'Lower-body strength',abbr:'LWR',kind:'lift',mins:50,c:'#ffe100'},
+  UPPER:{label:'Upper-body strength',abbr:'UPR',kind:'lift',mins:50,c:'#ffe100'},
+  HYROX:{label:'HYROX conditioning',abbr:'HYX',kind:'lift',mins:55,c:'#ff9f1a'},
+  QA:{label:'Speed run · 800 m repeats',abbr:'SPD',kind:'run',mins:48,c:'#ffffff'},
+  Z2:{label:'Aerobic run',abbr:'AER',kind:'run',mins:45,c:'#cfcfcf'},
+  QB:{label:'Tempo run',abbr:'TMP',kind:'run',mins:36,c:'#ffffff'},
+  EASY:{label:'Easy run',abbr:'EZ',kind:'run',mins:30,c:'#cfcfcf'},
+  TEST5K:{label:'5K time trial',abbr:'5K',kind:'run',mins:40,c:'#ffe100'},
+  MOB:{label:'Mobility',abbr:'MOB',kind:'mob',mins:15,c:'#8d8d8d'},
+  OFF:{label:'Rest',abbr:'OFF',kind:'off',mins:0,c:'#5f5f5f'},
+  SKIP:{label:'Skipped',abbr:'—',kind:'skip',mins:0,c:'#5f5f5f'}
+};
+/* Defaults when a day has no planned value (or was swapped in):
+   Z2/EASY = minutes, QA = number of 800 m reps, QB = tempo miles */
+const DEFMIN = {Z2:'45',EASY:'30',QA:'5',QB:'2'};
+
+const D = (t,o)=>Object.assign({t},o||{});
+const PAST = D('SKIP',{note:'Already past before the plan started.'});
+const MOB = D('MOB');
+const REST = D('OFF',{note:'Rest. Light walking or the Mobility routine (Adjust session menu) if you want.'});
+
+const BASE_PLAN = [
+/* ---------- BLOCK 1 ---------- */
+{n:1,block:1,rpe:'7',lifts:'4x6',focus:'Find your working weights and log baselines. Running and circuit volume start low.',days:[
+  D('LOWER',{note:'Start light, about 3 reps in the tank. Enter your own weights and reps.'}),
+  D('QA',{reps:3,note:'First time: 3 × 800 m. Controlled, not all-out.'}),
+  D('UPPER',{note:'About 3 reps in the tank. Enter your own weights and reps.'}),
+  D('Z2',{min:'30',mi:'3',note:'Log pace and HR. This is your aerobic baseline.'}),
+  D('HYROX',{rd:2,rest:180,note:'First time: 2 rounds to learn each station. Smooth, not fast. Log the sled and sandbag weights you use.'}),
+  D('QB',{tmi:1,note:'1 mi tempo this week. Comfortably hard, not a race.'}),
+  REST]},
+{n:2,block:1,rpe:'7.5–8',lifts:'4x6',focus:'Add weight where last week was clean. Circuit goes to 3 rounds.',days:[
+  D('LOWER'),D('QA',{reps:4}),D('UPPER'),D('Z2',{min:'35',mi:'3.5'}),
+  D('HYROX',{rd:3,rest:180,note:'First time at 3 rounds. Keep 3 min between rounds.'}),
+  D('QB',{tmi:1.5}),REST]},
+{n:3,block:1,rpe:'8',lifts:'4x6',focus:'Add weight where last week was clean.',days:[
+  D('LOWER'),D('QA',{reps:4}),D('UPPER'),
+  D('Z2',{min:'40',mi:'4',note:'Thanksgiving. Run early, or move it to Wed evening or Sun 11/29.'}),
+  D('HYROX',{rd:3,rest:180,note:'Day after Thanksgiving: check gym hours. If closed, use the no-gym version below.'}),
+  D('QB',{tmi:1.5}),REST]},
+{n:4,block:1,rpe:'8–9',lifts:'4x6',focus:'Hardest week of Block 1',days:[
+  D('LOWER'),D('QA',{reps:5,note:'First week at the full 5 × 800 m.'}),D('UPPER'),D('Z2',{min:'45',mi:'4–4.5'}),
+  D('HYROX',{rd:3,rest:150}),D('QB',{tmi:2,note:'First full 2 mi tempo.'}),REST]},
+{n:5,block:1,rpe:'Deload',lifts:'4x6',deload:true,focus:'Deload: sets cut by a third, load −10%, no finishers, 2-round circuit, no tempo',days:[
+  D('LOWER'),D('QA',{reps:3,note:'Deload: 3 × 800 m at last week\'s pace, full recoveries.'}),D('UPPER'),
+  D('Z2',{min:'30',mi:'3'}),D('HYROX',{rd:2,rest:180,note:'Deload: 2 rounds at an easy, steady pace.'}),
+  D('EASY',{min:'30'}),REST]},
+{n:6,block:1,rpe:'8',lifts:'4x6',test:true,focus:'Test week: beat Week 3 loads. Timed circuit Thu, 5K Sat (Thu/Fri sessions swap this week).',days:[
+  D('LOWER'),D('QA',{reps:4,note:'Keep it controlled. 5K on Saturday.'}),D('UPPER'),
+  D('HYROX',{rd:3,rest:180,timed:true,note:'Test: timed circuit. 3 rounds, 3 min rest. Use the race clock below.'}),
+  D('EASY',{min:'30',note:'Easy. Keep legs fresh for Saturday.'}),
+  D('TEST5K',{note:'First 5K test. Strong, even effort.'}),REST]},
+/* ---------- BLOCK 2 ---------- */
+{n:7,block:2,rpe:'7.5',lifts:'4x5',focus:'Main lifts drop to 4x5. Start at your Week 4 4x6 weight.',days:[
+  D('LOWER'),D('QA',{reps:5}),D('UPPER'),
+  D('Z2',{min:'45',mi:'4.5',note:'Christmas Eve. Run early if the day is busy.'}),
+  D('HYROX',{rd:3,rest:150,note:'Christmas. If the gym is closed, do the circuit Sat 12/26 (Adjust session menu) and the tempo Sun 12/27, or use the no-gym version below.'}),
+  D('QB',{tmi:2}),REST]},
+{n:8,block:2,rpe:'8',lifts:'4x5',focus:'Add weight where last week was clean.',days:[
+  D('LOWER'),D('QA',{reps:5}),D('UPPER'),D('Z2',{min:'45',mi:'4.5'}),
+  D('HYROX',{rd:3,rest:120,note:"New Year's Day. If the gym is closed, do the circuit Sat 1/2 and the tempo Sun 1/3, or use the no-gym version below."}),
+  D('QB',{tmi:2}),REST]},
+{n:9,block:2,rpe:'8',lifts:'4x5',focus:'Add weight where last week was clean.',days:[
+  D('LOWER'),D('QA',{reps:5}),D('UPPER'),D('Z2',{min:'50',mi:'5'}),
+  D('HYROX',{rd:3,rest:120}),D('QB',{tmi:2}),REST]},
+{n:10,block:2,rpe:'8–9',lifts:'4x5',focus:'Hardest week of Block 2',days:[
+  D('LOWER'),D('QA',{reps:5,note:'Aim for every rep a touch faster than Week 7.'}),D('UPPER'),D('Z2',{min:'50',mi:'5'}),
+  D('HYROX',{rd:3,rest:120}),D('QB',{tmi:2,note:'Aim for the faster end of your tempo range.'}),REST]},
+{n:11,block:2,rpe:'Deload',lifts:'4x5',deload:true,focus:'Deload: sets cut by a third, load −10%, no finishers, 2-round circuit, no tempo',days:[
+  D('LOWER'),D('QA',{reps:3,note:'Deload: 3 × 800 m, full recoveries.'}),D('UPPER'),
+  D('Z2',{min:'35',mi:'3.5'}),D('HYROX',{rd:2,rest:180,note:'Deload: 2 rounds at an easy, steady pace.'}),
+  D('EASY',{min:'30'}),REST]},
+{n:12,block:2,rpe:'8–9',lifts:'4x5',test:true,focus:'Test week: beat Week 10 loads. Timed circuit Thu, 5K Sat (Thu/Fri sessions swap this week).',days:[
+  D('LOWER'),D('QA',{reps:4,note:'Keep it controlled. 5K on Saturday.'}),D('UPPER'),
+  D('HYROX',{rd:3,rest:180,timed:true,note:'Test: timed circuit (3 rounds, 3 min rest). Week 15 repeats this exact format, so note your station loads.'}),
+  D('EASY',{min:'30',note:'Easy. Keep legs fresh for Saturday.'}),
+  D('TEST5K',{note:'5K time trial. Compare to Week 6.'}),REST]},
+/* ---------- BLOCK 3 ---------- */
+{n:13,block:3,rpe:'7.5',lifts:'4x6',focus:'Back to 4x6. Start about 6% under your Week 9 4x5 weights.',days:[
+  D('LOWER'),D('QA',{reps:5}),D('UPPER'),D('Z2',{min:'50',mi:'5'}),
+  D('HYROX',{rd:3,rest:120}),D('QB',{tmi:2}),REST]},
+{n:14,block:3,rpe:'8.5–9',lifts:'4x6',focus:'Hardest week of the program. Add weight only if clean.',days:[
+  D('LOWER'),D('QA',{reps:5}),D('UPPER'),D('Z2',{min:'55',mi:'5'}),
+  D('HYROX',{rd:3,rest:90,note:'Shortest round rest of the program: 90 s.'}),
+  D('QB',{tmi:2,note:'Hold the faster end of your tempo range.'}),REST]},
+{n:15,block:3,rpe:'Deload',lifts:'4x6',deload:true,test:true,focus:'Deload and finish: lifts −10% with fewer sets, then re-test the timed circuit (Thu) and 5K (Sat)',days:[
+  D('LOWER'),D('EASY',{min:'30',note:'Easy run. No intervals this week.'}),D('UPPER'),
+  D('HYROX',{rd:3,rest:180,timed:true,note:'Final timed circuit (3 rounds, 3 min rest), same format as Week 12. For a direct comparison, type in your Week 12 sled and sandbag weights.'}),
+  D('EASY',{min:'25',note:'Short and easy. Saturday is the final 5K.'}),
+  D('TEST5K',{note:'Final 5K. Compare to Weeks 6 and 12.'}),
+  D('OFF',{note:'Program complete. Re-test baselines and plan the next block from your Week 14 loads.'})]}
+];
+
+/* Extension weeks (16+): repeating 4-week cycles = 3 build weeks + 1 deload */
+function genWeek(n){
+  const k=n-16,pos=k%4,cyc=Math.floor(k/4),block=4+cyc,lifts=cyc%2===0?'4x5':'4x6';
+  const prevBuild=n===16?14:n-2;
+  if(pos===0)return {n,block,ext:true,rpe:'7.5',lifts,focus:`New cycle. Start from your Week ${prevBuild} weights.`,days:[
+    D('LOWER'),D('QA',{reps:5}),D('UPPER'),D('Z2',{min:'45',mi:'4.5'}),D('HYROX',{rd:3,rest:150}),D('QB',{tmi:2}),REST]};
+  if(pos===1)return {n,block,ext:true,rpe:'8',lifts,focus:'Add weight where last week was clean.',days:[
+    D('LOWER'),D('QA',{reps:5}),D('UPPER'),D('Z2',{min:'50',mi:'5'}),D('HYROX',{rd:3,rest:120}),D('QB',{tmi:2}),REST]};
+  if(pos===2)return {n,block,ext:true,rpe:'8.5–9',lifts,focus:'Hardest week of the cycle. Add weight only if clean.',days:[
+    D('LOWER'),D('QA',{reps:5}),D('UPPER'),D('Z2',{min:'50',mi:'5'}),D('HYROX',{rd:3,rest:90}),D('QB',{tmi:2}),REST]};
+  return {n,block,ext:true,rpe:'Deload',lifts,deload:true,focus:'Deload: sets cut by a third, load −10%, no finishers, 2-round circuit, no tempo',days:[
+    D('LOWER'),D('QA',{reps:3}),D('UPPER'),D('Z2',{min:'35',mi:'3.5'}),D('HYROX',{rd:2,rest:180}),D('EASY',{min:'30'}),
+    D('OFF',{note:'Cycle complete. Re-test, then add another cycle if you want to continue.'})]};
+}
+
+/* Early deload: turns a build week into a deload week (chosen by the user) */
+function deloadify(w){
+  const days=w.days.map(d=>{
+    if(d.t==='QA')return D('QA',{reps:3,note:'Early deload: 3 × 800 m, full recoveries.'});
+    if(d.t==='QB')return D('EASY',{min:'30',note:'Early deload: easy run instead of the tempo.'});
+    if(d.t==='Z2')return D('Z2',{min:'30',mi:'3'});
+    if(d.t==='HYROX')return D('HYROX',{rd:2,rest:180,note:'Early deload: 2 rounds at an easy, steady pace.'});
+    return d;
+  });
+  return Object.assign({},w,{deload:true,forced:true,rpe:'Deload',days,
+    focus:'Early deload: lifts at 90% of your last build week with fewer sets, 2-round circuit, easy runs. Next week picks up from your last build week.'});
+}
+
+/* Weight/rep progression rule for each week: which week to reference and how */
+function baseRule(w){
+  const n=w.n;
+  const B={2:{from:1,mode:'inc'},3:{from:2,mode:'inc'},4:{from:3,mode:'inc'},5:{from:4,mode:'pct',pct:.9},
+    6:{from:3,mode:'inc'},7:{from:4,mode:'hold'},8:{from:7,mode:'inc'},9:{from:8,mode:'inc'},10:{from:9,mode:'inc'},
+    11:{from:10,mode:'pct',pct:.9},12:{from:10,mode:'inc'},13:{from:9,mode:'pct',pct:.94},14:{from:13,mode:'inc'},15:{from:14,mode:'pct',pct:.9}};
+  if(n<=15)return B[n]||null;
+  const pos=(n-16)%4;
+  if(pos===0)return {from:n===16?14:n-2,mode:'hold'};
+  if(pos===3)return {from:n-1,mode:'pct',pct:.9};
+  return {from:n-1,mode:'inc'};
+}
+function prevBuild(n){while(n>=1&&PLAN[n-1]&&PLAN[n-1].deload)n--;return n}
+function ruleFor(w){
+  if(w.forced){const f=prevBuild(w.n-1);return f>=1?{from:f,mode:'pct',pct:.9}:null}
+  const r=baseRule(w);if(!r)return null;
+  const fw=PLAN[r.from-1];
+  if(fw&&fw.forced){const f=prevBuild(r.from-1);if(f<1)return null;return {from:f,mode:r.mode==='inc'?'hold':r.mode,pct:r.pct}}
+  return r;
+}
+
+/* Running between stations: eases in slowly from Week 6 (T1) */
+function hxRuns(w){
+  const n=w.n;
+  if(n<=5)return [];
+  if(w.ext){if(w.deload)return [400];const cyc=Math.floor((n-16)/4),d=Math.min(1000,500+100*cyc);return [d,d]}
+  if(n===15)return [400,400];                    // same as Week 12 so the tests compare
+  if(w.deload)return [200];
+  const T={6:[200],7:[200],8:[400],9:[400],10:[400,200],12:[400,400],13:[400,400],14:[500,500]};
+  return T[n]||[];
+}
+function hxBBJ(w){
+  if(w.n<7)return 0;
+  if(w.n===15)return 10;
+  return w.deload?6:10;
+}
+
+const LIFTS = [
+  {id:'boxsq',name:'Box squat'},{id:'rdl',name:'Romanian deadlift'},{id:'bench',name:'Bench press'},
+  {id:'ohp',name:'DB shoulder press (per hand)'},{id:'pullups',name:'Pull-ups (added lb)'},{id:'hx_push',name:'Sled push (added lb)'}
+];
+
+/* ============================================================
+   DATE + STATE HELPERS
+   ============================================================ */
+const pad = n=>String(n).padStart(2,'0');
+const fmtKey = d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pk = k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays = (d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const dateAt = (wi,di)=>addDays(START,wi*7+di);
+const keyAt = (wi,di)=>fmtKey(dateAt(wi,di));
+const fmtLong = d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const fmtShort = d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const esc = s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v=>{if(v===''||v==null)return null;const n=parseFloat(v);return isFinite(n)?n:null};
+const roundTo=(v,inc)=>Math.round(v/inc)*inc;
+const trim=n=>String(Math.round(n*10)/10);
+
+let PLAN=[],WEEKS=15,END=null;
+function rebuildPlan(){
+  PLAN=BASE_PLAN.slice();
+  for(let n=16;n<16+(state.extra||0);n++)PLAN.push(genWeek(n));
+  (state.deloads||[]).forEach(n=>{const i=n-1;if(PLAN[i]&&!PLAN[i].deload&&!PLAN[i].test)PLAN[i]=deloadify(PLAN[i])});
+  WEEKS=PLAN.length;END=addDays(START,WEEKS*7-1);
+}
+function locate(key){
+  const diff=Math.round((pk(key)-START)/86400000);
+  if(diff<0||diff>=WEEKS*7)return null;
+  return {wi:Math.floor(diff/7),di:diff%7};
+}
+
+const KEY='hyrox.v1';   // separate from the Winter Training Arc data. Never change this key.
+const SNAP=KEY+'.pre-update', UNDO=KEY+'.pre-import';
+function defaults(){return {v:2,logs:{},baselines:{},body:[],extra:0,deloads:[],
+  settings:{units:'mi',autoTimer:true,wake:false,dbStep:5,raceDate:'',best5k:'',rw:{},lastExport:0,bkSnooze:0}}}
+function normalize(s){
+  s.extra=Math.max(0,Math.min(60,parseInt(s.extra)||0));
+  s.body=s.body||[];s.baselines=s.baselines||{};
+  s.deloads=Array.isArray(s.deloads)?s.deloads.map(Number).filter(n=>n>0):[];
+  s.settings.rw=(s.settings.rw&&typeof s.settings.rw==='object')?s.settings.rw:{};
+  s.settings.dbStep=Number(s.settings.dbStep)===2.5?2.5:5;
+  for(const k in s.logs){
+    const l=s.logs[k];
+    if(l.short&&!l.dur)l.dur='40';delete l.short;
+    if(l.ex)for(const id in l.ex){
+      const x=l.ex[id];
+      if(!x.sets){
+        const arr=Array.isArray(x.s)?x.s:[];
+        x.sets=arr.map(d=>({w:x.w==null?'':x.w,r:'',d:!!d}));
+        if(!x.sets.length&&x.w!=null&&x.w!=='')x.sets=[{w:x.w,r:'',d:false}];
+        delete x.s;delete x.w;
+      }else x.sets=x.sets.map(v=>v||{});
+    }
+  }
+  return s;
+}
+function merged(s){const d=defaults();return normalize(Object.assign(d,s,{settings:Object.assign(d.settings,s.settings||{})}))}
+function load(){
+  let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+  try{
+    const s=JSON.parse(raw);
+    if(s&&s.logs){
+      /* D2: keep an untouched copy of the data as it was before this version first ran */
+      if(s.appv!==APPV){try{localStorage.setItem(SNAP,JSON.stringify({at:Date.now(),from:s.appv||'original',data:raw}))}catch(e){}}
+      const st=merged(s);st.appv=APPV;return st;
+    }
+  }catch(e){
+    /* Saved data exists but can't be read: park an untouched copy before anything is saved over it */
+    try{if(raw)localStorage.setItem(KEY+'.unreadable-'+Date.now(),raw)}catch(x){}
+  }
+  const d=defaults();d.appv=APPV;return d;
+}
+let state=load();
+rebuildPlan();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+if(Object.keys(state.logs).length)save();
+const L = key=>(state.logs[key]=state.logs[key]||{});
+
+function entry(key){
+  const loc=locate(key);if(!loc)return null;
+  const week=PLAN[loc.wi],day=week.days[loc.di],log=state.logs[key]||{};
+  return {key,loc,week,day,type:log.type||day.t,log,date:pk(key)};
+}
+function status(e){return e.type==='SKIP'?'skipped':(e.log.status||'')}
+function modeOf(e){return e.log.dur||'full'}
+
+/* ============================================================
+   HISTORY LOOKUPS (progression engine)
+   ============================================================ */
+function sortedKeys(){return Object.keys(state.logs).filter(k=>locate(k)).sort()}
+function topW(l,id){
+  const x=l&&l.ex&&l.ex[id];
+  if(!x||!x.sets||(l.skip&&l.skip[id]))return null;
+  let best=null,bestDone=null;
+  x.sets.forEach(s=>{const w=num(s.w);if(w==null)return;if(best==null||w>best)best=w;if(s.d&&(bestDone==null||w>bestDone))bestDone=w});
+  return bestDone!=null?bestDone:best;
+}
+function setsInWeek(id,wk){
+  const ks=sortedKeys().filter(k=>PLAN[locate(k).wi].n===wk).reverse();
+  for(const k of ks){
+    const l=state.logs[k];if(l.skip&&l.skip[id])continue;
+    const x=l.ex&&l.ex[id];if(!x||!x.sets)continue;
+    const sets=x.sets.map(s=>({w:num(s.w),r:num(s.r),d:!!s.d,e:num(s.e)}));
+    if(sets.some(s=>s.d||s.w!=null||s.r!=null))return sets;
+  }
+  return null;
+}
+function findRef(id,from){
+  for(let wk=from;wk>=1;wk--){
+    if(wk!==from&&PLAN[wk-1].deload)continue;
+    const s=setsInWeek(id,wk);if(s)return {sets:s,wk};
+  }
+  return null;
+}
+function prevLogged(id,wk){
+  for(let k=wk-1;k>=1;k--){if(PLAN[k-1].deload)continue;const s=setsInWeek(id,k);if(s)return {sets:s,wk:k}}
+  return null;
+}
+function topOf(sets){
+  const d=sets.filter(s=>s.d&&s.w!=null),a=sets.filter(s=>s.w!=null);
+  const use=d.length?d:a;return use.length?Math.max(...use.map(s=>s.w)):null;
+}
+function repRange(it,week){
+  if(it.rng)return it.rng;
+  if(it.main){const R=Number(week.lifts.split('x')[1]);return [R,R]}
+  const m=String(it.reps).match(/\d+/g)||['8'];
+  return [Number(m[0]),Number(m[m.length-1])];
+}
+/* Step sizes. Barbell = 5 lb grid; dumbbells = the dumbbell step from Settings (P8) */
+const dbStep=()=>state.settings.dbStep===2.5?2.5:5;
+const incOf=it=>it.db?dbStep():(it.bb?Math.max(it.inc,5):it.inc);
+const gridOf=it=>it.bb?5:(it.db?dbStep():null);
+const snapN=(w,n)=>Math.ceil(w/n-0.5-1e-9)*n;                    // nearest step, ties round down
+const floorN=(w,n)=>Math.floor(w/n+1e-9)*n;
+const snapUpN=(w,inc,n)=>Math.max(snapN(w,n),floorN(w+inc,n));   // increase by at most one increment
+/* Planned RPE for a week: top of the range ("7.5–8" -> 8); deload = 6.5 */
+function targetRPE(w){if(w.deload)return 6.5;const m=String(w.rpe).match(/\d+(\.\d+)?/g);return m?Math.max(...m.map(Number)):8}
+/* "sets 1–2, 4" style list */
+function setList(a){
+  const g=[];a.forEach(n=>{const l=g[g.length-1];if(l&&n===l[1]+1)l[1]=n;else g.push([n,n])});
+  return (a.length>1?'sets ':'set ')+g.map(([x,y])=>x===y?x:`${x}–${y}`).join(', ');
+}
+function suggest(it,e){
+  const wk=e.week;
+  if(wk.n===1||(it.noW&&it.noR))return null;
+  if(it.station)return suggestStation(it,e);
+  const rule=ruleFor(wk);if(!rule)return null;
+  const ref=findRef(it.id,rule.from);if(!ref)return null;
+  const inc=incOf(it),grid=gridOf(it);
+  const gap=rule.mode==='inc'&&ref.wk!==rule.from;          // skipped week: hold, no increase
+  const mode=gap?'hold':rule.mode;
+  const [lo,hi]=repRange(it,wk),refWk=PLAN[ref.wk-1];
+  const refHi=it.main?Number(refWk.lifts.split('x')[1]):hi;
+  const T=targetRPE(refWk);
+  const hit=s=>it.noR||(s.r!=null&&s.r>=refHi);              // P4: blank reps never count as clean
+  const hard=s=>s.e!=null&&(s.e>=T+1||s.e>=10);               // P2: felt too hard -> hold
+  const verdict=s=>!s.d?'nd':(!hit(s)?'reps':(hard(s)?'rpe':'ok'));
+  const done=ref.sets.filter(s=>s.d),noDone=!done.length;
+  const allClean=!noDone&&done.every(s=>verdict(s)==='ok');
+  const vOf=i=>(i<ref.sets.length&&ref.sets[i].d)?verdict(ref.sets[i]):(allClean?'ok':'nd');
+  const fw=(ref.sets.find(s=>s.w!=null)||{}).w;
+  const sets=[],up=[],heldR=[],heldE=[];let max=null;
+  for(let i=0;i<it.sets;i++){
+    const rs=ref.sets[Math.min(i,ref.sets.length-1)];
+    const v=mode==='inc'?vOf(i):null,c=v==='ok';
+    if(mode==='inc'){if(c)up.push(i+1);else if(v==='rpe')heldE.push(i+1);else heldR.push(i+1)}
+    let w=rs.w!=null?rs.w:(fw!=null?fw:null),r=null;
+    if(it.noW)w=null;
+    else if(w!=null){
+      const base=w;
+      if(mode==='pct')w=Math.max(0,roundTo(w*rule.pct,grid||inc));
+      else if(c)w=grid?snapUpN(w,inc,grid):w+inc;
+      if(grid)w=snapN(w,grid);
+      /* P3: Do Not Exceed = last week + the smaller of 10% or the lift's cap, never less than one step */
+      let cap=w;
+      if(c){cap=base+Math.max(inc,Math.min(base*.1,it.cap||10));if(grid)cap=floorN(cap,grid)}
+      cap=Math.max(cap,w);
+      max=max==null?cap:Math.max(max,cap);
+    }
+    if(!it.noR){
+      const rr=rs.r;
+      if(it.main||lo===hi)r=lo;
+      else if(mode==='pct')r=lo;
+      else if(mode==='hold'||noDone)r=Math.min(hi,rr!=null?rr:lo);
+      else if(c)r=it.noW?hi:lo;
+      else if(v==='rpe')r=Math.min(hi,rr!=null?rr:lo);
+      else r=Math.min(hi,(rr!=null?rr:lo-1)+1);
+    }
+    sets.push({w,r});
+  }
+  let why;
+  const fb=ref.wk!==rule.from?' (nearest logged week)':'';
+  const reset=lo!==hi&&!it.main?' and reps reset':'';
+  if(gap)why=`Week ${rule.from} wasn't logged, so starting from your Week ${ref.wk} weights (no increase after a gap)`;
+  else if(mode==='pct')why=`${wk.deload?'Deload: ':''}${Math.round(rule.pct*100)}% of your Week ${ref.wk} weights${fb}`;
+  else if(mode==='hold')why=`Starting from your Week ${ref.wk} weights${fb}`;
+  else if(noDone)why=`Week ${ref.wk} had no sets marked done, so the ${it.noW?'reps are':'weight is'} held. Tap each set as done to progress.`;
+  else{
+    const parts=[],range=!it.main&&lo!==hi;
+    if(up.length)parts.push(it.noW?`${up.length===it.sets?'every set':setList(up)} hit every rep, building toward ${hi}`
+      :`${up.length===it.sets?'every set':setList(up)} clean, +${trim(inc)} lb${reset}`);
+    if(heldR.length)parts.push(it.noW?`${setList(heldR)} adding a rep`
+      :(range?`${setList(heldR)} same weight, +1 rep`:`${setList(heldR)} short on reps or not logged, so same weight`));
+    if(heldE.length)parts.push(`${setList(heldE)} rated RPE ${trim(T+1)}+ (planned ${trim(T)}), so holding${range?' reps and weight':''}`);
+    why=`Week ${ref.wk}: `+parts.join('; ');
+  }
+  return {sets,why,max:it.noW?null:max};
+}
+/* P1: HYROX station loads (sled, sandbag, carries) step up only after two clean weeks at the same load,
+   and stop at the race weight set in Settings */
+function suggestStation(it,e){
+  const wk=e.week,rule=ruleFor(wk);if(!rule)return null;
+  const ref=findRef(it.id,rule.from);if(!ref)return null;
+  const top=topOf(ref.sets);if(top==null)return null;
+  const inc=incOf(it),grid=gridOf(it),[lo]=repRange(it,wk);
+  const gap=rule.mode==='inc'&&ref.wk!==rule.from,mode=gap?'hold':rule.mode;
+  const rw=num(state.settings.rw[it.station]);
+  const unit=it.wl;
+  const allDone=ref.sets.every(s=>s.d&&(it.noR||(s.r!=null&&s.r>=lo)));
+  const what=it.group==='C'?'round':'carry';
+  let w=top,why;
+  if(mode==='pct'){w=Math.max(0,roundTo(top*rule.pct,grid||inc));why=`${wk.deload?'Deload: ':''}${Math.round(rule.pct*100)}% of your Week ${ref.wk} load`}
+  else if(mode==='hold')why=gap?`Week ${rule.from} wasn't logged, so holding your Week ${ref.wk} load`:`Starting from your Week ${ref.wk} load`;
+  else if(rw!=null&&top>=rw)why=`At your race weight (${trim(rw)} ${unit}). Hold it and get faster.`;
+  else if(!allDone)why=`Week ${ref.wk}: not every ${what} was done without stops${it.noR?'':' at full reps'}, so the load holds`;
+  else{
+    const prev=prevLogged(it.id,ref.wk),pt=prev?topOf(prev.sets):null;
+    if(pt==null||pt<top)why=`Holding ${trim(top)} ${unit}: station loads go up only after two clean weeks at the same load`;
+    else{w=grid?snapUpN(top,inc,grid):top+inc;why=`Two clean weeks at ${trim(top)} ${unit}, +${trim(inc)}`}
+  }
+  if(rw!=null&&w>rw&&top<=rw){w=rw;why+=' (capped at your race weight)'}
+  return {sets:Array.from({length:it.sets},()=>({w,r:it.noR?null:lo})),why,max:w};
+}
+
+/* ============================================================
+   SESSION BUILDERS
+   ============================================================ */
+const chk=(id,name,note)=>({check:true,id,name,note});
+const ex=(id,name,sets,reps,o)=>Object.assign({id,name,sets,reps,rest:0,restLabel:'',inc:2.5,wl:'lb'},o||{});
+
+const RAMPS={
+  boxsq:{bar:45,step:5,top:true,ramp:[[.4,8],[.6,5],[.8,3]]},
+  bench:{bar:45,step:5,top:true,ramp:[[.4,8],[.6,5],[.8,3]]},
+  rdl:{bar:45,step:5,ramp:[[.5,8],[.75,5]]}
+};
+
+function hxCfg(e){
+  const {week,day}=e,mode=modeOf(e),dl=week.deload,swapped=e.log.type&&e.log.type!==day.t;
+  let rd=(!swapped&&day.rd)||(dl?2:3),rest=(!swapped&&day.rest)||(dl?180:150);
+  let runs=hxRuns(week),bbj=hxBBJ(week);
+  if(mode!=='full'){rd=2;runs=runs.length?[Math.min(runs[0],200)]:[];if(mode==='30'){rest=45;bbj=0}}
+  return {rd,rest,runs,bbj,mode};
+}
+function hxMins(e){
+  const c=hxCfg(e);if(c.mode!=='full')return Number(c.mode);
+  return 55+Math.round(c.rd*c.runs.reduce((a,b)=>a+b,0)/1000*6)+(c.bbj?3:0);
+}
+function wbNote(){const b=num(state.settings.rw.wb);return b!=null?`Ball: ${trim(b)} lb (your race setting).`:'Use your race-division ball weight (set it in Settings).'}
+
+function buildLift(e){
+  const {week,type}=e,mode=modeOf(e),dl=week.deload;
+  const [S,R]=week.lifts.split('x').map(Number);
+  const ms=dl?3:S,a=n=>dl?2:n;
+  const M=(id,name,sets,reps,o)=>ex(id,name,sets,reps,Object.assign({main:true},o||{}));
+  const wuMin=mode==='full'?6:(mode==='40'?4:3),mobMin=mode==='full'?4:2;
+  const wu=t=>chk('wu',`Warm-up (${wuMin} min)`,t);
+  const mob=t=>chk('mob',`Mobility (${mobMin} min)`,t);
+  let it=[];
+  if(type==='LOWER'){
+    it=[wu('2 min easy bike or row, ankle rocks 10/side, 10 bodyweight box squats, 10 glute bridges.'),
+      M('boxsq','Box squat',ms,R,{rest:165,restLabel:'2.5–3 min',inc:5,bb:true,cap:15,warm:'boxsq',s30:3,note:'Box at or just below parallel. Sit back, touch, stay tight, drive up.'}),
+      ex('rdl','Romanian deadlift',a(3),'8',{rest:120,restLabel:'2 min',inc:5,bb:true,cap:15,warm:'rdl',s30:2}),
+      ex('lunge','Walking lunges (DB)',a(3),'10–12/leg',{group:'A',rest:75,restLabel:'60–90 s',db:true,cap:5,wl:'lb each',s30:2}),
+      ex('legcurl','Leg curl',a(3),'10–12',{group:'A',rest:75,restLabel:'60–90 s',inc:5,cap:10,drop:30}),
+      ex('calf','Standing calf raise',a(3),'12–15',{group:'B',rest:60,restLabel:'60 s',inc:5,cap:10,drop:40}),
+      ex('plank','Plank',a(3),'45 s',{group:'B',rest:60,restLabel:'60 s',noW:true,noR:true,drop:40}),
+      mob('Couch stretch or hip flexor stretch, hamstring stretch, thoracic spine rotations.')];
+  }else if(type==='UPPER'){
+    it=[wu('Shoulder CARs, band pull-aparts ×15, scapular pull-ups ×8, light bench ramp.'),
+      M('bench','Bench press',ms,R,{rest:165,restLabel:'2.5–3 min',bb:true,cap:10,warm:'bench',s30:3}),
+      ex('pullups','Pull-ups',a(3),'8–10',{rest:120,restLabel:'2 min',wl:'added lb',cap:5,s30:2,note:"Enter 0 for bodyweight. Can't get 8 yet? Use a band and note it."}),
+      ex('cablerow','Seated cable row',a(3),'8–10',{group:'A',rest:75,restLabel:'60–90 s',cap:10,s30:2}),
+      ex('ohp','Seated DB shoulder press',a(3),'8–10',{group:'A',rest:75,restLabel:'60–90 s',db:true,cap:5,wl:'lb each',drop:30}),
+      ex('tri','Triceps pushdown',a(3),'10–12',{rest:60,restLabel:'60 s',cap:10,drop:40})];
+    if(!dl)it.push(ex('farmer',"Farmer's carry",4,'40 m',{rest:60,restLabel:'60 s',db:true,cap:10,station:'farm',wl:'lb each',noR:true,drop:40,note:'Heavy. Tall posture. Tap a carry done only if it was unbroken. Load goes up after two clean weeks at the same weight.'}));
+    it.push(mob('Doorway pec stretch, lat stretch, thoracic spine open-books.'));
+  }else if(type==='HYROX'){
+    const c=hxCfg(e),rd=c.rd,rest=c.rest;
+    const rl=rest>=120?`${trim(rest/60)} min`:`${rest} s`;
+    const st=(id,name,reps,o)=>ex(id,name,rd,reps,Object.assign({group:'C',rest:0,restLabel:''},o||{}));
+    const run=(i,m)=>st('hx_run'+(i+1),`Run ${m} m`,`${m} m`,{noW:true,noR:true,icon:'run',run:true,
+      note:i===0?'Steady, about tempo effort or a bit easier. Settle your breathing on the way into the next station.':'Run straight into the next station. Same steady effort.'});
+    const S=[];
+    if(c.runs[0])S.push(run(0,c.runs[0]));
+    S.push(st('hx_ski','SkiErg','500 m',{noW:true,noR:true,icon:'ski'}));
+    S.push(st('hx_push','Sled push','20 m',{noR:true,inc:10,wl:'added lb',cap:20,station:'push',icon:'push',note:'Log the load added to the sled. Tap done only if the push had no stops.'}));
+    S.push(st('hx_pull','Sled pull','20 m',{noR:true,inc:10,wl:'added lb',cap:20,station:'pull',icon:'pull',note:'Sit low, hand over hand. Tap done only if it had no stops.'}));
+    if(c.bbj)S.push(st('hx_bbj','Burpee broad jumps',String(c.bbj),{noW:true,icon:'bbj',note:'Chest to the floor, then jump forward with both feet. Smooth and steady. Log reps completed.'}));
+    if(c.runs[1])S.push(run(1,c.runs[1]));
+    S.push(st('hx_row','Row','500 m',{noW:true,noR:true,icon:'row'}));
+    S.push(st('hx_farm',"Farmer's carry",'40 m',{noR:true,db:true,cap:10,station:'farm',wl:'lb each',icon:'farm',note:'Tap done only if it was unbroken.'}));
+    S.push(st('hx_lunge','Sandbag walking lunges','20',{inc:5,cap:10,station:'bag',icon:'lunge',note:'20 total steps, bag on the shoulders.'}));
+    S.push(st('hx_wb','Wall balls','20',{noW:true,icon:'wb',rest,restLabel:rl,note:wbNote()+' Break into sets as needed; log reps completed. Last station: the rest timer after this one is your round rest.'}));
+    it=[wu('5 min easy row or SkiErg, leg swings, 10 air squats, 10 walking lunges, one light practice sled push and pull.')]
+      .concat(S,[mob('Hip flexors, calves, thoracic spine.')]);
+  }
+  return applyMode(it,mode);
+}
+function applyMode(items,mode){
+  if(mode==='full')return items;
+  const out=[];
+  for(const x of items){
+    if(x.drop===40||(x.drop===30&&mode==='30'))continue;
+    const y=Object.assign({},x);
+    if(mode==='30'&&y.s30!=null)y.sets=Math.min(y.sets,y.s30);
+    if(y.main){y.rest=mode==='30'?105:135;y.restLabel=mode==='30'?'90 s–2 min':'2–2.5 min'}
+    else if(mode==='30'&&y.rest>0&&y.group!=='C'){y.rest=45;y.restLabel='45 s'}
+    out.push(y);
+  }
+  return out;
+}
+
+function buildMob(){
+  return [chk('ankle','Ankle rocks','2×10/side'),chk('9090','90/90 hip transitions','2×6/side'),
+    chk('couch','Couch stretch','2 min/side'),chk('tspine','Thoracic spine open-books','2×8/side'),
+    chk('cars','Shoulder CARs','2×5/side'),
+    chk('hipstab','Hip stability','Side plank 2×30 s/side + Copenhagen plank 2×15–20 s/side (bent-knee version first)'),
+    chk('walk','Walk 20–30 min (optional)','Only if you feel like it.')];
+}
+
+/* T2: pace targets from the latest logged 5K test, or the 5K time in Settings */
+function fiveK(){
+  const ks=sortedKeys().filter(k=>entry(k).type==='TEST5K');
+  for(let i=ks.length-1;i>=0;i--){const r=state.logs[ks[i]].run||{};let d=parseDur(r.dur);const x=num(r.dist);
+    if(d!=null&&x){const km=(r.u||state.settings.units)==='km'?x:x*MI_KM;if(km>=4&&km<=6)d=d*5/km}
+    if(d!=null&&d>=10&&d<=90)return {min:d,src:`your ${fmtShort(pk(ks[i]))} 5K test`}}
+  const s=parseDur(state.settings.best5k);if(s!=null&&s>=10&&s<=90)return {min:s,src:'the 5K time in Settings'};
+  return null;
+}
+function paces(){
+  const f=fiveK();if(!f)return null;
+  const u=state.settings.units,mi=u==='mi',per=mi?f.min/3.10686:f.min/5;
+  const add=s=>per+(mi?s:s*0.62137)/60;                 // s = seconds per mile
+  return {src:f.src,u,five:f.min,rep:per,rep800:f.min/5*0.8,tempo:[add(20),add(35)],easy:[add(75),add(135)]};
+}
+const MI_KM=1.609344;
+/* Distance of a run log in the current unit. Logs made before this version have no unit and are read as-is. */
+function distIn(r){const x=num(r&&r.dist);if(x==null)return null;const u=state.settings.units,ru=r.u;
+  if(!ru||ru===u)return x;return u==='km'?x*MI_KM:x/MI_KM}
+/* Plan distances are written in miles; show them in km when that unit is chosen */
+function distTxt(mi){
+  if(state.settings.units!=='km')return `${typeof mi==='number'?trim(mi):mi} mi`;
+  return String(mi).split(/[–-]/).map(v=>trim(Math.max(.5,Math.round(Number(v)*MI_KM*2)/2))).join('–')+' km';
+}
+const NOPACE='Log a 5K test, or add your best recent 5K in Settings, to get pace targets.';
+function buildRun(e){
+  const {week,day,type}=e,mode=modeOf(e),n=week.n,dl=week.deload;
+  const swapped=e.log.type&&e.log.type!==day.t;
+  const own=k=>(!swapped&&day[k]!=null)?day[k]:null;
+  const planned=own('min')||(DEFMIN[type]||'');
+  const P=paces(),u=state.settings.units;
+  const easyLine=P?`Rough guide: ${fmtPace(P.easy[0])}–${fmtPace(P.easy[1])}/${u} or slower (from ${P.src}). The talk test beats the watch.`:NOPACE;
+  let title='',lines=[],items=[],mins=TYPES[type]?TYPES[type].mins:0;
+  if(type==='Z2'){
+    const p=parseInt(planned)||45;
+    const mm=mode==='full'?planned.replace('-','–'):(mode==='40'?String(Math.min(p,35)):'25');
+    mins=mode==='full'?p:Number(mm);
+    title=`Aerobic run · ${mm} min`;
+    const mi=own('mi');
+    lines=['Conversational pace: you can speak in full sentences. Avoid racing it.',easyLine,
+      (mi&&mode==='full')?`About ${distTxt(mi)} at your easy pace. The plan builds toward ${distTxt('4–5')}.`:`The plan builds toward ${distTxt('4–5')} at conversational pace.`];
+  }else if(type==='EASY'){
+    const p=parseInt(planned)||30;
+    const mm=mode==='full'?planned.replace('-','–'):(mode==='40'?String(Math.min(p,33)):'25');
+    mins=mode==='full'?p:Number(mm);
+    title=`Easy run · ${mm} min`;lines=['Easy, conversational effort. No intervals, no tempo.',easyLine];
+  }else if(type==='QA'){
+    const full=Number(own('reps')||DEFMIN.QA);
+    const k=mode==='full'?full:(mode==='40'?Math.min(full,4):Math.min(full,3));
+    const warm=mode==='full'?10:(mode==='40'?8:5),cd=mode==='full'?10:5;
+    mins=warm+k*4+(k-1)*2+cd;
+    title=`Speed · ${k} × 800 m`;
+    const tgt=P?`about ${fmtPace(P.rep800)} per 800 m (${fmtPace(P.rep)}/${u}, your 5K pace from ${P.src})`:null;
+    if(n===1&&!swapped)lines=[tgt?`First time: aim a few seconds slower than ${tgt}. Controlled, not all-out.`:'First time: controlled, not all-out (RPE 7–8). '+NOPACE];
+    else if(dl)lines=[tgt?`Deload: ${tgt}, with full recoveries.`:'Deload: same pace as your last build week, full recoveries.'];
+    else lines=[tgt?`Target ${tgt}. Every rep the same pace or slightly faster.`:'Challenging but controlled (RPE 8): every rep the same pace or slightly faster. '+NOPACE];
+    lines.push('Recover 2 min (easy jog or walk) between reps.');
+    items=[chk('qa_wu',`${warm} min easy warm-up jog`,''),
+      ex('qa_int','800 m repeats',k,'800 m',{rest:120,restLabel:'2 min easy',noW:true,noR:true}),
+      chk('qa_cd',`${cd} min easy cooldown`,'')];
+  }else if(type==='QB'){
+    const full=Number(own('tmi')||DEFMIN.QB);
+    const t=mode==='full'?full:(mode==='40'?Math.min(full,1.5):1);
+    const wu=mode==='30'?0.5:1,cd=mode==='full'?1:0.5;
+    mins=Math.round((wu+cd)*10+t*8);
+    title=`Tempo · ${distTxt(t)}`;
+    lines=[P?`Comfortably hard (RPE 7): about ${fmtPace(P.tempo[0])}–${fmtPace(P.tempo[1])}/${u} for the tempo portion (from ${P.src}). Short phrases only.`
+      :'Comfortably hard (RPE 7): short phrases only. '+NOPACE];
+    items=[chk('qb_wu',`${distTxt(wu)} easy warm-up`,''),
+      chk('qb_t',`${distTxt(t)} tempo @ RPE 7`,'Even pace. Do not start fast.'),
+      chk('qb_cd',`${distTxt(cd)} easy cooldown`,'')];
+  }else if(type==='TEST5K'){
+    title='5K time trial';
+    lines=[n===6?'First 5K test. Strong, even effort: start a little conservative, finish hard.':'Strong, even effort. Compare to your earlier 5K tests.',
+      '10 min easy warm-up with a few strides, then the 5K, then 10 min easy cooldown.',
+      'Use a track, a flat measured route, or a treadmill at 1% incline. Use the same option each time.',
+      'Your result updates the pace targets for every run.'];
+  }
+  return {title,lines,items,mins};
+}
+
+/* ============================================================
+   RENDER HELPERS
+   ============================================================ */
+const ui={view:'day',date:null,chartLift:'boxsq',runMode:'z2pace',focus:null,open:{},info:{}};
+function initDate(){
+  const t=fmtKey(new Date()),first=keyAt(0,FIRST_DI),last=fmtKey(END);
+  ui.date=t<first?first:(t>last?last:t);
+}
+rebuildPlan();initDate();
+const typeStyle=t=>`style="--c:${TYPES[t].c}"`;
+const opn=k=>ui.open[k]?'open':'';
+
+const ICON={
+  ski:'<circle cx="6" cy="6" r="1.8" fill="currentColor"/><rect x="16" y="2" width="5" height="18" rx="1"/><path d="M6.5 8.5l1 5.5M7.5 14l-2.5 7M7.5 14l3 7M7 9.5l4-1.5 5-4.5M14 21h8"/>',
+  push:'<circle cx="7" cy="5.5" r="1.8" fill="currentColor"/><path d="M8 8l-4 6M4 14l-2 7M4 14l4.5 2.5V21M8.5 9l5.5.5M15 6v14M15 14h7v6h-7M13 21h10"/>',
+  pull:'<circle cx="4" cy="5.5" r="1.8" fill="currentColor"/><path d="M5 8l3 6M8 14l-3 7M8 14l3.5 7M6.5 10l4.5.5M11 10.5l4.5 4M15.5 14h7v6h-7zM14 21h9.5"/>',
+  bbj:'<circle cx="9" cy="3.5" r="1.8" fill="currentColor"/><path d="M9.5 6l1.5 5M11 11l4 1-2 4M11 11l-3 2 1 3.5M10 7.5l-4-3M10 7.5l5-2.5M2 21h17M16 18l3 3-3 3"/>',
+  row:'<circle cx="5" cy="7" r="1.8" fill="currentColor"/><path d="M5.5 9.5L4 16M4 16h11.5M5 11l5 1.5M10 12.5l7 .5M2 19h20M3.5 16.5v2.5"/><circle cx="19" cy="13.5" r="3.5"/>',
+  farm:'<circle cx="12" cy="3.5" r="1.8" fill="currentColor"/><path d="M12 6v8.5M12 14.5l-2 6.5M12 14.5l2 6.5M12 7.5l-6 5M12 7.5l6 5"/><circle cx="5" cy="16" r="2.5"/><circle cx="19" cy="16" r="2.5"/><path d="M5 12.5v1M19 12.5v1"/>',
+  lunge:'<circle cx="11" cy="3" r="1.8" fill="currentColor"/><rect x="4" y="5.8" width="14" height="3.6" rx="1.8"/><path d="M11 9.5v4.5M11 14h5.5v7M11 14l-4 5h-4.5"/>',
+  wb:'<circle cx="5.5" cy="7.5" r="1.8" fill="currentColor"/><path d="M6 10v5.5M6 15.5l-2.5 5.5M6 15.5l2.5 5.5M6 11l3.5-3.5M6 12.5l4-2.5M21 2v19M17.5 3h3.5"/><circle cx="14" cy="5" r="2.2"/>',
+  run:'<circle cx="14" cy="4" r="1.8" fill="currentColor"/><path d="M13 7l-3 6M10 13l4 2-1 5M10 13l-2.5 3H4M12.5 8l3.5 3M12 8.5l-4 1"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
+
+function countable(e,today){return e.type!=='OFF'&&e.type!=='SKIP'&&(e.key<today||status(e)==='done')}
+function adherence(){
+  const today=fmtKey(new Date());let p=0,d=0;
+  for(let wi=0;wi<WEEKS;wi++)for(let di=0;di<7;di++){
+    const e=entry(keyAt(wi,di));if(countable(e,today)){p++;if(status(e)==='done')d++}
+  }
+  return {p,d,pct:p?Math.round(d/p*100):0};
+}
+
+function weekStrip(wi,selKey){
+  const today=fmtKey(new Date());
+  let h='<div class="strip">';
+  for(let di=0;di<7;di++){
+    const k=keyAt(wi,di),e=entry(k),s=status(e),d=dateAt(wi,di);
+    h+=`<button class="dcell ${k===selKey?'sel':''} ${k===today?'today':''} ${s}" ${typeStyle(e.type)} data-act="goto" data-d="${k}">
+      <b>${DOW[di]}</b><span class="n">${d.getDate()}</span><span class="ab">${TYPES[e.type].abbr}</span>
+      ${s==='done'?'<span class="st">✓</span>':(s==='skipped'?'<span class="st">✕</span>':'')}</button>`;
+  }
+  return h+'</div>';
+}
+
+/* ---------- warm-up sets ---------- */
+function warmHtml(it,e,W){
+  const cfg=RAMPS[it.warm];if(!cfg)return '';
+  const unit=it.wl==='lb each'?'lb each':'lb';
+  let rows=[];
+  if(W!=null&&W>0){
+    const bar=it.bar!=null?it.bar:cfg.bar,step=it.step||cfg.step;
+    let ramp=cfg.ramp.slice();
+    if(cfg.top&&!e.week.deload&&/9/.test(e.week.rpe))ramp.push([.9,1]);
+    if(modeOf(e)==='30')ramp=ramp.slice(-2);
+    let prev=-1;
+    ramp.forEach(([p,r])=>{const w=Math.max(bar,roundTo(W*p,step));if(w<W&&w!==prev){rows.push(`${trim(w)} ${unit} × ${r}`);prev=w}});
+    if(!rows.length)rows=['One light feel-out set × 5'];
+  }else return `<div class="wuhint">Warm-up sets appear once a working weight is entered.</div>`;
+  const lg=e.log.wu||{},k='wu_'+it.id,dn=rows.filter((t,i)=>lg[it.id+'_'+i]).length;
+  return `<details class="wud" data-k="${k}" ${opn(k)}><summary>Warm-up sets · ${dn}/${rows.length}</summary>`+
+    rows.map((t,i)=>`<button class="wu ${lg[it.id+'_'+i]?'on':''}" data-act="wu" data-k="${it.id}_${i}"><span class="wb">✓</span><span>${esc(t)}</span></button>`).join('')+`</details>`;
+}
+
+/* Hints under an exercise (display only) */
+function doneHint(saved,noR,max,unit){
+  const out=[];
+  const typed=saved.some(s=>s&&((s.w!=null&&s.w!=='')||(s.r!=null&&s.r!=='')));
+  const anyDone=saved.some(s=>s&&s.d);
+  if(typed&&!anyDone)out.push('Tap the set number when a set is done. Only done sets count toward progression.');
+  if(!noR&&saved.some(s=>s&&s.d&&(s.r==null||s.r==='')))out.push('Enter reps for each done set. A set without reps does not count as clean.');
+  if(max!=null&&saved.some(s=>s&&num(s.w)!=null&&num(s.w)>max+1e-9))out.push(`Above this week's max of ${trim(max)} ${esc(unit)}. The max keeps week-to-week jumps small.`);
+  return out.length?`<div class="small" style="margin-top:8px;color:var(--warn)">${out.join('<br>')}</div>`:'';
+}
+function refreshHint(id){
+  const box=document.getElementById('hint_'+id);if(!box)return;
+  const l=state.logs[ui.date],x=l&&l.ex&&l.ex[id];
+  box.innerHTML=doneHint((x&&x.sets)||[],box.dataset.nor==='1',num(box.dataset.max),box.dataset.unit||'lb');
+}
+const RPES=[6,6.5,7,7.5,8,8.5,9,9.5,10];
+function targetText(it,sug,only){
+  const ss=only!=null?[sug.sets[only]]:sug.sets;
+  const same=a=>a.every(x=>x===a[0]);
+  const ws=ss.map(s=>s.w),rs=ss.map(s=>s.r);
+  if(!same(ws)||!same(rs))return 'Targets vary by set (shown in each box)';
+  const w=ws[0],r=rs[0],u=it.wl;
+  if(it.noW)return r!=null?`Target <b>${r} reps</b>`:'';
+  if(it.noR)return w!=null?`Target <b>${trim(w)} ${esc(u)}</b>`:'';
+  return w!=null?`Target <b>${trim(w)} ${esc(u)} × ${r}</b>`:(r!=null?`Target <b>${r} reps</b>`:'');
+}
+function exerciseCard(it,e,o){
+  o=o||{};
+  const log=e.log,st=(log.ex&&log.ex[it.id])||{},saved=st.sets||[];
+  const sug=suggest(it,e),[lo]=repRange(it,e.week),unit=it.wl,both=it.noW&&it.noR;
+  const info=[];
+  if(it.note)info.push(esc(it.note));
+  if(sug)info.push('<b>Why this target:</b> '+esc(sug.why));
+  if(sug&&sug.max!=null&&!it.noW)info.push(`<b>Max this week:</b> ${trim(sug.max)} ${esc(unit)}. Going above it turns the box red.`);
+  const tile=it.icon?`<span class="stn ${it.run?'run':''}">${svg(it.icon)}${o.no?`<b>${o.no}</b>`:''}</span>`:'';
+  let h=`<div class="ex" id="ex_${it.id}"><div class="ex-h">${tile}<div class="grow"><div class="ex-n">${esc(it.name)}</div>${it.restLabel&&o.only==null?`<div class="ex-m">Rest ${esc(it.restLabel)}</div>`:''}</div>
+    <span class="ex-s">${o.only!=null?esc(it.reps):`${it.sets} × ${esc(it.reps)}`}</span>${info.length?`<button class="ib ${ui.info[it.id]?'on':''}" data-act="info" data-id="${it.id}" aria-label="Details">i</button>`:''}</div>`;
+  if(info.length)h+=`<div class="inf ${ui.info[it.id]?'open':''}" id="inf_${it.id}">${info.join('<br>')}</div>`;
+  if(sug&&!both){
+    const tt=targetText(it,sug,o.only);
+    const tmax=Math.max(...sug.sets.map(s=>s.w==null?0:s.w));
+    const mx=sug.max!=null&&!it.noW&&sug.max>tmax+1e-9?` · max ${trim(sug.max)}`:'';
+    if(tt)h+=`<div class="tgt">${tt}${mx}</div>`;
+  }else if(!both)h+=`<div class="tgt first">${e.week.n===1?'Week 1':'First time'}: enter your own ${it.noW?'reps':(it.noR?'weight':'weight and reps')}.</div>`;
+  if(it.warm&&o.only==null){
+    const s0=saved[0]||{};
+    const W=num(s0.w)!=null?num(s0.w):(sug&&sug.sets[0]?sug.sets[0].w:null);
+    h+=`<div id="wu_${it.id}">${warmHtml(it,e,W)}</div>`;
+  }
+  const idx=o.only!=null?[o.only]:Array.from({length:it.sets},(_,i)=>i);
+  const mx=sug&&sug.max!=null?sug.max:'';
+  h+='<div class="sets">';
+  for(const i of idx){
+    const sv=saved[i]||{},sg=(sug&&sug.sets[i])||{};
+    const hasW=sv.w!=null&&sv.w!=='',hasR=sv.r!=null&&sv.r!=='';
+    const tw=sg.w!=null?trim(sg.w):'',tr=sg.r!=null?String(sg.r):'';
+    const over=hasW&&mx!==''&&num(sv.w)>mx+1e-9;
+    h+=`<div class="srow"><button class="chip ${sv.d?'on':''}" data-act="set" data-id="${it.id}" data-i="${i}" data-rest="${it.rest||0}" data-tw="${tw}" data-tr="${tr}" aria-label="${it.group==='C'?'Round':'Set'} ${i+1} done">${i+1}</button>`;
+    if(!it.noW)h+=`<div class="inp"><input type="number" inputmode="decimal" step="any" class="${tw?'t':''} ${over?'over':''}" id="w_${it.id}_${i}" value="${hasW?esc(sv.w):''}" placeholder="${tw||'wt'}" data-in="sw" data-id="${it.id}" data-i="${i}" data-max="${mx}"><small>${esc(unit)}</small></div>`;
+    if(!it.noR)h+=`<div class="inp"><input type="number" inputmode="numeric" step="1" class="${tr?'t':''}" id="r_${it.id}_${i}" value="${hasR?esc(sv.r):''}" placeholder="${tr||lo}" data-in="sr" data-id="${it.id}" data-i="${i}"><small>reps</small></div>`;
+    if(!it.noW&&!it.station){
+      const ev=sv.e!=null&&sv.e!==''?String(sv.e):'';
+      h+=`<div class="inp rp"><select class="${ev?'':'blank'}" data-ch="srpe" data-id="${it.id}" data-i="${i}" aria-label="Set RPE"><option value="">–</option>${RPES.map(v=>`<option value="${v}" ${ev===String(v)?'selected':''}>${v}</option>`).join('')}</select><small>RPE</small></div>`;
+    }
+    if(both)h+=`<span class="setlab">${esc(it.reps)}</span>`;
+    h+='</div>';
+  }
+  h+='</div>';
+  if(!both)h+=`<div id="hint_${it.id}" data-nor="${it.noR?1:0}" data-max="${mx}" data-unit="${esc(unit)}">${doneHint(saved,it.noR,mx===''?null:mx,unit)}</div>`;
+  if(o.only==null&&it.sets>1&&!both)h+=`<div style="margin-top:9px"><button class="mini" data-act="copy" data-id="${it.id}">Copy set 1 ↓</button></div>`;
+  return h+'</div>';
+}
+function checkRow(it,e){
+  const on=e.log.chk&&e.log.chk[it.id];
+  return `<button class="chk ${on?'on':''}" data-act="chk" data-id="${it.id}"><span class="box">✓</span><span><span class="t">${esc(it.name)}</span>${it.note?`<br><span class="d">${esc(it.note)}</span>`:''}</span></button>`;
+}
+function circuitHead(grp){
+  const rd=grp[0].sets,last=grp[grp.length-1],runs=grp.filter(g=>g.run);
+  return `<div class="circh"><span class="cond">Circuit · ${rd} round${rd>1?'s':''}</span><span>rest ${esc(last.restLabel||'')} between rounds</span></div>
+    <div class="sub">Stations in order, race style.${runs.length?` Running: ${runs.map(r=>esc(r.reps)).join(' + ')} per round.`:''}</div>`;
+}
+function itemsHtml(items,e){
+  let h='',i=0;
+  while(i<items.length){
+    const it=items[i];
+    if(it.check){h+=checkRow(it,e);i++;continue}
+    if(it.group){
+      const grp=[];while(i<items.length&&items[i].group===it.group){grp.push(items[i]);i++}
+      if(grp.length>2){let no=0;h+=`<div class="circ">${circuitHead(grp)}${grp.map(g=>exerciseCard(g,e,{no:g.run?null:++no})).join('')}</div>`}
+      else if(grp.length>1)h+=`<div class="ss"><div class="sslab">Superset · alternate, rest ${esc(grp[grp.length-1].restLabel||'')}</div>${grp.map(g=>exerciseCard(g,e)).join('')}</div>`;
+      else h+=exerciseCard(grp[0],e);
+      continue;
+    }
+    h+=exerciseCard(it,e);i++;
+  }
+  return h;
+}
+
+/* ---------- run form ---------- */
+function parseDur(s){
+  if(s==null||s==='')return null;s=String(s).trim();
+  if(s.includes(':')){const p=s.split(':').map(Number);if(p.some(isNaN))return null;return p.length>=3?p[0]*60+p[1]+p[2]/60:p[0]+p[1]/60}
+  const v=parseFloat(s);return isFinite(v)?v:null;
+}
+function fmtPace(m){if(m==null||!isFinite(m))return '–';let mm=Math.floor(m),ss=Math.round((m-mm)*60);if(ss===60){mm++;ss=0}return `${mm}:${pad(ss)}`}
+function fmtDur(m){if(m==null)return '–';const h=Math.floor(m/60),r=m-h*60;let mm=Math.floor(r),ss=Math.round((r-mm)*60);if(ss===60){mm++;ss=0}return h?`${h}:${pad(mm)}:${pad(ss)}`:`${mm}:${pad(ss)}`}
+function fmtMs(ms){const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h?`${h}:${pad(m)}:${pad(s)}`:`${m}:${pad(s)}`}
+function runCalcText(r){
+  const d=parseDur(r.dur),x=distIn(r);
+  if(d!=null&&x)return `Pace: <b>${fmtPace(d/x)}</b> /${state.settings.units}`;
+  return 'Pace is calculated from time and distance.';
+}
+function prev5k(e){
+  const ks=sortedKeys().filter(k=>k<e.key&&entry(k).type==='TEST5K'&&parseDur((state.logs[k].run||{}).dur));
+  if(!ks.length)return '';
+  const k=ks[ks.length-1],d=parseDur(state.logs[k].run.dur);
+  return `<div class="small" style="margin-top:6px">Previous 5K (${fmtShort(pk(k))}): <b>${fmtDur(d)}</b></div>`;
+}
+function runForm(e){
+  const r=e.log.run||{},u=state.settings.units;
+  return `<div class="card"><h3>Run log</h3>
+   <div class="grid2" style="margin-top:10px">
+    <div><label class="f">Time (mm:ss or minutes)</label><input type="text" placeholder="45:00" value="${esc(r.dur||'')}" data-in="run" data-f="dur"></div>
+    <div><label class="f">Distance (${u})</label><input type="number" inputmode="decimal" step="any" placeholder="${e.type==='TEST5K'?(u==='mi'?'3.1':'5'):''}" value="${esc(r.u&&r.u!==u&&distIn(r)!=null?Math.round(distIn(r)*100)/100:(r.dist||''))}" data-in="run" data-f="dist"></div>
+    <div><label class="f">Avg HR (bpm)</label><input type="number" inputmode="numeric" value="${esc(r.hr||'')}" data-in="run" data-f="hr"></div>
+    <div><label class="f">Run feel (RPE 1–10)</label><input type="number" inputmode="numeric" min="1" max="10" value="${esc(r.rpe||'')}" data-in="run" data-f="rpe"></div>
+   </div>
+   <div class="mute small" style="margin-top:8px" id="runCalc">${runCalcText(r)}</div>
+   ${e.type==='TEST5K'?prev5k(e):''}
+  </div>`;
+}
+
+/* ---------- HYROX race clock (H4) + circuit time (stored in log.run, same shape as runs) ---------- */
+function circuitLogs(){
+  const out=[];
+  for(const k of sortedKeys()){
+    const e=entry(k);if(e.type!=='HYROX'||!e.day.timed||e.day.t!=='HYROX')continue;
+    const d=parseDur((e.log.run||{}).dur);if(d!=null)out.push({key:k,e,dur:d});
+  }
+  return out;
+}
+function hxSegments(e){
+  const items=buildLift(e).filter(x=>x.group==='C');if(!items.length)return [];
+  const rd=items[0].sets,segs=[];
+  for(let r=0;r<rd;r++){items.forEach(it=>segs.push({r,name:it.name,k:it.run?'run':'st'}));if(r<rd-1)segs.push({r,name:'Round rest',k:'rest'})}
+  return segs;
+}
+const clockEl=c=>(!c||c.t0==null)?0:(c.end!=null?c.end:Date.now()-c.t0);
+/* Compact clock bar: sits above the circuit (sticky) and in focus mode */
+function raceBar(e){
+  const c=e.log.clock||{},segs=hxSegments(e),running=c.t0!=null&&c.end==null,sp=c.sp||[];
+  const next=segs[sp.length];
+  let status,btns;
+  if(c.t0==null){status='Race clock · start at your first step';btns=`<button class="btn primary" data-act="rcStart">Start</button>`}
+  else if(running){status=`Now: <b>${next?`R${next.r+1} · ${esc(next.name)}`:'Finish'}</b>`;
+    btns=`<button class="btn primary" data-act="rcSplit">${next&&sp.length<segs.length-1?'Split':'Finish'}</button><button class="btn" data-act="rcStop">Stop</button>`}
+  else{status=`Stopped · ${sp.length} split${sp.length===1?'':'s'}, see below`;btns=''}
+  return `<div class="rcbar"><div class="grow"><div class="rct" id="rcTime">${fmtMs(clockEl(c))}</div><div class="rcs">${status}</div></div><div class="row" style="flex-wrap:nowrap;gap:6px">${btns}</div></div>`;
+}
+/* Results: splits and totals, shown at the bottom with the time boxes */
+function raceResults(e){
+  const c=e.log.clock||{},segs=hxSegments(e),sp=c.sp||[];
+  if(c.t0==null)return '<div class="mute small">Tap Start in the race clock above the circuit, then Split as you finish each run, station and rest. Your split times show here, and Stop fills in the total time.</div>';
+  let h=`<div class="row between"><span class="mute small">${c.end==null?'Clock running…':'Clock stopped'}</span><button class="mini" data-act="rcReset">Reset clock</button></div>`;
+  if(sp.length){
+    let prev=0,rows='',tot={run:0,st:0,rest:0};
+    sp.forEach((t,i)=>{const s=segs[i]||{r:0,name:'Extra',k:'st'},d=t-prev;prev=t;tot[s.k]+=d;
+      rows+=`<tr><td>R${s.r+1} · ${esc(s.name)}</td><td>${fmtMs(d)}</td><td class="mute">${fmtMs(t)}</td></tr>`});
+    h+=`<div class="sumrow"><div><b>${fmtMs(tot.st)}</b><span>Stations</span></div><div><b>${fmtMs(tot.run)}</b><span>Running</span></div><div><b>${fmtMs(tot.rest)}</b><span>Rest</span></div></div>
+      <table class="splits"><tr><th>Split</th><th>Time</th><th>Total</th></tr>${rows}</table>`;
+  }
+  return h;
+}
+function circuitForm(e){
+  const r=e.log.run||{},timed=e.day.timed&&e.day.t==='HYROX';
+  const prev=circuitLogs().filter(c=>c.key<e.key).pop();
+  return `<div class="card"><h3>Circuit results</h3><div style="margin-top:8px">${raceResults(e)}</div>
+   <div class="mute small" style="margin-top:14px">${timed?'Test: run the clock from the first step to the last wall ball, round rests included.':'Circuit time is optional on normal weeks.'}</div>
+   <div class="grid2" style="margin-top:8px">
+    <div><label class="f">Total time (mm:ss)</label><input type="text" placeholder="40:00" value="${esc(r.dur||'')}" data-in="run" data-f="dur"></div>
+    <div><label class="f">Avg HR (bpm)</label><input type="number" inputmode="numeric" value="${esc(r.hr||'')}" data-in="run" data-f="hr"></div>
+   </div>
+   ${timed&&prev?`<div class="small" style="margin-top:8px">Previous timed circuit (${fmtShort(prev.e.date)}): <b>${fmtDur(prev.dur)}</b>. Running volume changes between tests, so compare the Stations time too.</div>`:''}
+  </div>`;
+}
+
+/* ---------- early deload (P7) ---------- */
+const MAIN=['boxsq','bench'];
+function fatigueCheck(){
+  const today=fmtKey(new Date()),loc=locate(today);if(!loc)return null;
+  const cur=PLAN[loc.wi],next=PLAN[loc.wi+1];
+  if(cur.deload||!next||next.deload||next.test)return null;
+  if(state.fatigueDismiss===cur.n)return null;
+  for(let di=0;di<7;di++)if(state.logs[keyAt(loc.wi+1,di)])return null;
+  const ses=sortedKeys().filter(k=>k<=today).map(entry).filter(x=>(x.type==='LOWER'||x.type==='UPPER')&&!x.week.deload&&x.log.ex&&MAIN.some(id=>x.log.ex[id]));
+  const L2=ses.slice(-2);if(L2.length<2)return null;
+  const R=x=>Number(x.week.lifts.split('x')[1]);
+  const sets=(x,id)=>((x.log.ex[id]||{}).sets||[]).filter(Boolean);
+  const missed=x=>MAIN.some(id=>sets(x,id).some(z=>z.d&&num(z.r)!=null&&num(z.r)<R(x)));
+  const tired=x=>num(x.log.rpe)!=null&&num(x.log.rpe)>=9&&num(x.log.sleep)!=null&&num(x.log.sleep)<6;
+  const dif=[];L2.forEach(x=>{const T=targetRPE(x.week);MAIN.forEach(id=>sets(x,id).forEach(z=>{if(z.d&&num(z.e)!=null)dif.push(num(z.e)-T)}))});
+  const avg=dif.length>=3?dif.reduce((a,b)=>a+b,0)/dif.length:0;
+  const why=[];
+  if(L2.every(missed))why.push('missed reps on a main lift in each of your last 2 lift sessions');
+  if(L2.every(tired))why.push('session RPE 9+ on under 6 h of sleep, twice in a row');
+  if(avg>=1.5)why.push(`main-lift sets rated about ${trim(avg)} RPE above plan`);
+  return why.length?{cur:cur.n,next:next.n,why}:null;
+}
+function weekHasLogs(n){const wi=n-1;for(let di=0;di<7;di++)if(state.logs[keyAt(wi,di)])return true;return false}
+
+/* ---------- backups (D1) ---------- */
+function backupDue(){
+  if(!Object.keys(state.logs).length)return false;
+  const s=state.settings,last=Math.max(Number(s.lastExport)||0,Number(s.bkSnooze)||0);
+  return Date.now()-last>30*864e5;
+}
+
+/* ============================================================
+   VIEW: DAY
+   ============================================================ */
+function hxRunNote(e){
+  const w=e.week;if(w.n<2||e.type!=='HYROX')return '';
+  const cur=hxCfg(e).runs,pw=PLAN[w.n-2],prev=pw?hxRuns(pw):[];
+  const sum=a=>a.reduce((x,y)=>x+y,0);
+  if(!cur.length||w.deload||modeOf(e)!=='full')return '';
+  if(!prev.length)return `New this week: a ${cur[0]} m run starts each round, like the run into a HYROX station. Keep it steady. It builds slowly over the coming weeks.`;
+  if(sum(cur)>sum(prev))return `Running between stations steps up a little this week: ${cur.map(x=>x+' m').join(' + ')} per round.`;
+  return '';
+}
+function viewDay(){
+  if(ui.focus!=null)return viewFocus();
+  const e=entry(ui.date);
+  if(!e)return '<div class="card">Date outside the plan.</div>';
+  const meta=TYPES[e.type],today=fmtKey(new Date()),s=status(e),w=e.week,mode=modeOf(e);
+  const kind=meta.kind;
+  const showDur=kind==='lift'||(kind==='run'&&e.type!=='TEST5K');
+  const rb=kind==='run'?buildRun(e):null;
+  const full=Object.assign({},e,{log:Object.assign({},e.log,{dur:'full'})});
+  let mins=meta.mins,fullMins=meta.mins;
+  if(rb){mins=rb.mins;fullMins=buildRun(full).mins}
+  else if(e.type==='HYROX'){mins=hxMins(e);fullMins=hxMins(full)}
+  else if(showDur&&mode!=='full')mins=Number(mode);
+
+  const tags=(w.deload?`<span class="tag o">${w.forced?'Early deload':'Deload'}</span>`:'')+(w.test?'<span class="tag y">Test</span>':'');
+  let h=`<div class="row between" style="flex-wrap:nowrap;gap:4px">
+    <button class="btn ghost arrow" data-act="weekNav" data-d="-1" aria-label="Previous week">‹</button>
+    <div class="wkline"><b>Week ${w.n}</b><span>/ ${WEEKS}</span><span>·</span><span>${esc(blockShort(w.block))}</span>${kind==='lift'&&e.type!=='HYROX'?`<span>·</span><span>${w.deload?'3'+w.lifts.slice(1).replace('x','×'):w.lifts.replace('x','×')}</span>`:''}<span>·</span><span class="hl">RPE ${esc(w.rpe)}</span>${tags}</div>
+    <button class="btn ghost arrow" data-act="weekNav" data-d="1" aria-label="Next week">›</button></div>`;
+  h+=weekStrip(e.loc.wi,e.key);
+  h+=`<div class="row between" style="margin-top:6px;align-items:flex-start;flex-wrap:nowrap"><div class="mute small grow">${esc(w.focus)}</div>${ui.date!==today?'<button class="mini" data-act="today" style="flex:0 0 auto">Today</button>':''}</div>`;
+
+  if(backupDue())h+=`<div class="card alert"><h3>Monthly backup</h3><div class="mute small" style="margin:6px 0 10px">Your training log lives only on this phone. Export a copy and email it to yourself or save it to cloud storage.</div>
+    <div class="row"><button class="btn primary" data-act="export">Export backup</button><button class="btn ghost" data-act="bkSnooze">Remind me next month</button></div></div>`;
+  const fc=fatigueCheck();
+  if(fc)h+=`<div class="card alert"><h3>Consider an early deload</h3><div class="mute small" style="margin:6px 0">Why: ${esc(fc.why.join('; '))}.</div>
+    <div class="mute small">Week ${fc.next} would become a deload: 90% loads, fewer sets, 2-round circuit, easy runs. Week ${fc.next+1} picks up from your last build week. You can undo it from the Plan screen.</div>
+    <div class="row" style="margin-top:10px"><button class="btn primary" data-act="earlyDeload" data-n="${fc.next}">Make Week ${fc.next} a deload</button><button class="btn ghost" data-act="fatigueDismiss" data-n="${fc.cur}">Not now</button></div></div>`;
+
+  h+=`<div class="card tint" ${typeStyle(e.type)}>
+    <div class="row between" style="align-items:flex-start;flex-wrap:nowrap"><div><h1>${esc(meta.label)}</h1><div class="mute" style="margin-top:5px">${fmtLong(e.date)}${mins?` · ≈${mins} min`:''}</div></div>
+    ${s==='done'?'<span class="tag y">Done ✓</span>':(s==='skipped'?'<span class="tag">Skipped</span>':'')}</div>
+    ${e.day.note?`<div class="note" style="margin-bottom:0">${esc(e.day.note)}</div>`:''}
+    ${e.type==='SKIP'?`<div style="margin-top:10px"><button class="btn primary" data-act="goto" data-d="${keyAt(0,FIRST_DI)}">Go to first session (${fmtShort(dateAt(0,FIRST_DI))})</button></div>`:''}
+  </div>`;
+
+  if(e.type!=='SKIP'){
+    const swd=e.log.type&&e.log.type!==e.day.t;
+    const ml=[showDur?(mode==='full'?'full plan':mode+' min'):'',swd?'swapped':''].filter(Boolean).join(' · ');
+    h+=`<details data-k="adj" ${opn('adj')}><summary>Adjust session${ml?`<span class="mute small" style="text-transform:none;font-family:inherit;font-weight:600"> · ${ml}</span>`:''}</summary>
+      <div class="grid2" style="align-items:end">
+       <div><label class="f">Swap today's session to…</label><select data-ch="swap">
+         ${Object.keys(TYPES).filter(t=>t!=='SKIP').map(t=>`<option value="${t}" ${t===e.type?'selected':''}>${esc(TYPES[t].label)}${t===e.day.t?' (planned)':''}</option>`).join('')}</select></div>
+       ${showDur?`<div><label class="f">Session length</label><select data-ch="dur">
+         <option value="full" ${mode==='full'?'selected':''}>Full plan · ≈${fullMins} min</option>
+         <option value="40" ${mode==='40'?'selected':''}>40 min</option>
+         <option value="30" ${mode==='30'?'selected':''}>30 min</option></select></div>`:''}
+      </div></details>`;
+  }
+
+  if(kind==='lift'){
+    h+=`<button class="btn primary big w100" data-act="focus" style="margin:4px 0 2px">▶ Focus mode</button>`;
+    if(w.n===1)h+=`<div class="note cy small">Week 1: enter your own weight and reps for every set. From Week 2 on, each box shows a target in yellow.</div>`;
+    if(e.type==='HYROX'){
+      if(mode!=='full')h+=`<div class="note cy small">${mode}-min day: 2 rounds${mode==='30'?', 45 s between rounds, no burpee broad jumps':''}. Keep the stations, cut the volume.</div>`;
+      const rn=hxRunNote(e);if(rn)h+=`<div class="note small">${esc(rn)}</div>`;
+    }else{
+      if(showDur&&mode==='40')h+=`<div class="note cy small">40-min day: shorter warm-up and mobility, no finishers, main-lift rest 2–2.5 min, one accessory superset instead of two.</div>`;
+      if(showDur&&mode==='30')h+=`<div class="note cy small">30-min day: shortest warm-up, fewer sets on every lift, main-lift rest 90 s–2 min, fewer accessories, no finisher.</div>`;
+    }
+    if(e.type==='HYROX')h+=`<div class="rcsticky">${raceBar(e)}</div>`;
+    h+=itemsHtml(buildLift(e),e);
+    if(e.type==='HYROX'){h+=circuitForm(e);h+=`<details data-k="nogym" ${opn('nogym')}><summary>Gym closed or travelling?</summary>3 rounds: 1 km run + 20 burpee broad jumps + 20 bodyweight walking lunges + 20 air squats, 2–3 min rest. Log the time in the notes, not the circuit time, so test comparisons stay fair.</details>`}
+  }else if(kind==='run'){
+    if(showDur&&mode!=='full')h+=`<div class="note cy small">${mode}-min day: ${mode==='40'?'shortened version of the planned run.':'shortest version of the run. Keep the effort, cut the volume.'}</div>`;
+    h+=`<div class="card"><h3 class="nt">${esc(rb.title)}</h3>${rb.lines.map(l=>`<div class="mute" style="margin-top:6px">${esc(l)}</div>`).join('')}</div>`;
+    h+=itemsHtml(rb.items,e);
+    h+=runForm(e);
+  }else if(kind==='mob'){
+    h+=`<div class="mute small" style="margin:6px 2px">Do this even on a travel weekend. No equipment needed.</div>`;
+    h+=itemsHtml(buildMob(),e);
+  }else if(kind==='off'){
+    h+=`<div class="card mute">Rest day. An easy walk is fine. If a missed session is being moved here, use Adjust session above.</div>`;
+  }
+
+  if(kind==='lift'||kind==='run'||kind==='mob'){
+    const has=e.log.notes||e.log.rpe||e.log.sleep;
+    h+=`<details data-k="notes" ${opn('notes')}><summary>Session notes${has?'<span class="mute small" style="text-transform:none;font-family:inherit;font-weight:600"> · saved</span>':''}</summary><div class="grid2">
+      ${kind!=='mob'?`<div><label class="f">Session RPE (1–10)</label><select data-ch="rpe"><option value="">–</option>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option ${String(e.log.rpe)===String(n)?'selected':''}>${n}</option>`).join('')}</select></div>`:''}
+      <div><label class="f">Sleep last night (h)</label><input type="number" inputmode="decimal" step="0.5" value="${esc(e.log.sleep||'')}" data-in="field" data-f="sleep"></div></div>
+      <label class="f" style="margin-top:10px">Notes</label><textarea data-in="field" data-f="notes" placeholder="How it felt, pain vs soreness, what to change…">${esc(e.log.notes||'')}</textarea>
+      <div class="mute small" style="margin-top:6px">Short sleep? Lower intensity before skipping. Sharp or joint pain: stop that movement and swap it.</div></details>`;
+  }
+
+  if(e.type!=='SKIP'){
+    h+=`<div class="card" id="complete"><div class="row" style="flex-wrap:nowrap">
+      <button class="btn ${s==='done'?'good':'primary'} big grow" data-act="status" data-s="done">${s==='done'?'Completed ✓':'Mark complete'}</button>
+      <button class="btn big ${s==='skipped'?'on':''}" data-act="status" data-s="skipped">${s==='skipped'?'Skipped':'Skip'}</button></div>
+      ${s==='done'?'<div class="mute small" style="margin-top:6px">Tap again to undo.</div>':''}</div>`;
+  }
+
+  if(e.loc.wi===WEEKS-1){
+    h+=`<div class="card tint"><h3>Last week of the plan</h3><div class="mute" style="margin:6px 0 10px">Want to keep going? Add another 4-week cycle (3 build weeks + a deload) that picks up from your latest loads.</div>
+      <button class="btn primary" data-act="addWeeks" data-n="4">Add 4 more weeks</button></div>`;
+  }
+  return h;
+}
+
+/* ---------- focus mode (U4) ---------- */
+function focusUnits(items){
+  const u=[];let i=0;
+  while(i<items.length){
+    const it=items[i];
+    if(it.group){const g=[];while(i<items.length&&items[i].group===it.group){g.push(items[i]);i++}
+      if(g.length>2){for(let r=0;r<g[0].sets;r++)u.push({k:'round',r,g})}else u.push({k:'grp',g});continue}
+    u.push({k:'one',g:[it]});i++;
+  }
+  return u;
+}
+function viewFocus(){
+  const e=entry(ui.date);
+  if(!e||TYPES[e.type].kind!=='lift'){ui.focus=null;return viewDay()}
+  const U=focusUnits(buildLift(e));
+  const i=Math.max(0,Math.min(U.length-1,ui.focus));ui.focus=i;const u=U[i];
+  let h=`<div class="fhead"><div class="row between"><span class="cond fl">Focus · ${i+1} / ${U.length}</span><button class="mini" data-act="focusExit">Exit</button></div>
+    <div class="bar" style="margin-top:8px"><i style="width:${Math.round((i+1)/U.length*100)}%"></i></div>${e.type==='HYROX'&&u.k==='round'?raceBar(e):''}</div>`;
+  if(u.k==='round'){
+    const rd=u.g[0].sets,last=u.g[u.g.length-1];
+    h+=`<div class="circ"><div class="circh"><span class="cond">Round ${u.r+1} / ${rd}</span>${u.r<rd-1&&last.restLabel?`<span>then rest ${esc(last.restLabel)}</span>`:'<span>last round</span>'}</div>`;
+    let no=0;h+=u.g.map(g=>exerciseCard(g,e,{only:u.r,no:g.run?null:++no})).join('')+'</div>';
+  }else if(u.k==='grp'){
+    h+=`<div class="ss"><div class="sslab">Superset · alternate, rest ${esc(u.g[u.g.length-1].restLabel||'')}</div>${u.g.map(g=>exerciseCard(g,e)).join('')}</div>`;
+  }else h+=itemsHtml(u.g,e);
+  h+=`<div class="fnav"><button class="btn big" data-act="fprev" ${i===0?'disabled':''}>‹ Prev</button>${i<U.length-1?`<button class="btn primary big grow" data-act="fnext">Next ›</button>`:`<button class="btn primary big grow" data-act="focusDone">Finish</button>`}</div>`;
+  return h;
+}
+
+/* ============================================================
+   VIEW: PLAN
+   ============================================================ */
+function viewPlan(){
+  const today=fmtKey(new Date());
+  let h=`<div class="page-title">${WEEKS}-week plan</div>
+   <div class="mute small" style="margin:0 2px 8px">${fmtShort(START)}, ${START.getFullYear()} → ${fmtShort(END)}, ${END.getFullYear()} · Mon Lower · Tue Speed · Wed Upper · Thu Aerobic · Fri HYROX · Sat Tempo · Sun Rest</div>`;
+  let lastBlock=0;
+  PLAN.forEach((w,wi)=>{
+    if(w.block!==lastBlock){h+=`<div class="blockh">${blockName(w.block)}</div>`;lastBlock=w.block}
+    let p=0,d=0;for(let di=0;di<7;di++){const e=entry(keyAt(wi,di));if(countable(e,today)){p++;if(status(e)==='done')d++}}
+    const cur=today>=keyAt(wi,0)&&today<=keyAt(wi,6);
+    const runs=hxRuns(w);
+    h+=`<div class="card wk ${cur?'cur':''}">
+      <div class="row between"><div><span class="cond" style="font-size:20px">Week ${w.n}</span> <span class="mute small">${fmtShort(dateAt(wi,0))} – ${fmtShort(dateAt(wi,6))}</span></div>
+      <div class="row" style="gap:5px">${w.deload?`<span class="tag o">${w.forced?'Early deload':'Deload'}</span>`:''}${w.test?'<span class="tag y">Test</span>':''}<span class="tag">RPE ${esc(w.rpe)}</span><span class="tag">${w.lifts.replace('x','×')}</span></div></div>
+      <div class="mute small" style="margin-top:4px">${esc(w.focus)}${runs.length?` Circuit running: ${runs.map(x=>x+' m').join(' + ')} per round.`:''}</div>
+      ${weekStrip(wi,ui.date)}
+      ${p?`<div class="row" style="margin-top:10px"><div class="bar grow"><i style="width:${Math.round(d/p*100)}%"></i></div><span class="small mute">${d}/${p}</span></div>`:''}
+      ${w.forced?(weekHasLogs(w.n)?'<div class="mute small" style="margin-top:8px">Early deload already has logged sessions, so it stays.</div>':`<div style="margin-top:10px"><button class="mini" data-act="cancelDeload" data-n="${w.n}">Cancel early deload</button></div>`):''}
+    </div>`;
+  });
+  h+=`<div class="card tint" style="margin-top:20px"><h3>Keep training</h3>
+    <div class="mute" style="margin:6px 0 12px">Add weeks after Week ${WEEKS}. Extra weeks run in 4-week cycles (3 build weeks + 1 deload) and start from your latest loads. Cycles alternate between 4×5 and 4×6.</div>
+    <div class="row"><button class="btn primary" data-act="addWeeks" data-n="4">Add 4 weeks</button>
+    <button class="btn" data-act="addWeeks" data-n="1">Add 1 week</button>
+    ${state.extra>0?`<button class="btn danger" data-act="removeWeek">Remove last week</button>`:''}</div>
+    ${state.extra>0?`<div class="mute small" style="margin-top:8px">${state.extra} extra week${state.extra>1?'s':''} added so far.</div>`:''}</div>`;
+  return h;
+}
+
+/* ============================================================
+   VIEW: PROGRESS
+   ============================================================ */
+function lineChart(pts,o){
+  o=o||{};const fmt=o.fmt||(v=>trim(v)),H=o.h||170;
+  pts=pts.filter(p=>p.v!=null&&isFinite(p.v));
+  if(!pts.length)return '<div class="empty">Nothing logged yet.</div>';
+  const W=340,Lm=42,Rm=12,T=12,B=24;
+  let lo=Math.min(...pts.map(p=>p.v)),hi=Math.max(...pts.map(p=>p.v));
+  if(lo===hi){lo-=1;hi+=1}
+  const pd=(hi-lo)*.12;lo-=pd;hi+=pd;
+  const X=i=>pts.length===1?(Lm+(W-Lm-Rm)/2):Lm+(W-Lm-Rm)*i/(pts.length-1);
+  const Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  let g='';
+  for(let k=0;k<3;k++){const v=lo+(hi-lo)*k/2;g+=`<line x1="${Lm}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}" class="grid"/><text x="${Lm-6}" y="${Y(v)+4}" text-anchor="end" class="ax">${fmt(v)}</text>`}
+  const path=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(p.v).toFixed(1)}`).join(' ');
+  const dots=pts.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="3.8" class="dot"><title>${esc(p.label)}: ${fmt(p.v)}</title></circle>`).join('');
+  let lab=`<text x="${X(0)}" y="${H-6}" class="ax" text-anchor="${pts.length>1?'start':'middle'}">${esc(pts[0].label)}</text>`;
+  if(pts.length>1)lab+=`<text x="${X(pts.length-1)}" y="${H-6}" class="ax" text-anchor="end">${esc(pts[pts.length-1].label)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart">${g}<path d="${path}" class="ln"/>${dots}${lab}</svg>`;
+}
+function barChart(vals,labels){
+  const W=340,H=130,Lm=8,Rm=8,T=10,B=22,max=Math.max(1,...vals),bw=(W-Lm-Rm)/vals.length;
+  let s='';
+  vals.forEach((v,i)=>{const hh=(H-T-B)*v/max,x=Lm+i*bw+bw*.15;
+    s+=`<rect x="${x.toFixed(1)}" y="${(H-B-hh).toFixed(1)}" width="${(bw*.7).toFixed(1)}" height="${hh.toFixed(1)}" rx="2" class="bar"><title>Week ${labels[i]}: ${Math.round(v)} min</title></rect><text x="${(x+bw*.35).toFixed(1)}" y="${H-7}" text-anchor="middle" class="ax">${labels[i]}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart">${s}</svg>`;
+}
+function liftSeries(id){
+  const byWeek={};
+  for(const k of sortedKeys()){const w=topW(state.logs[k],id);if(w==null)continue;const n=PLAN[locate(k).wi].n;if(byWeek[n]==null||w>byWeek[n])byWeek[n]=w}
+  return Object.keys(byWeek).map(Number).sort((a,b)=>a-b).map(n=>({label:'W'+n,v:byWeek[n]}));
+}
+function firstLast(id){
+  let first=null,last=null,lastAny=null;
+  for(const k of sortedKeys()){
+    const w=topW(state.logs[k],id);if(w==null)continue;
+    if(first==null)first=w;
+    lastAny=w;
+    if(!PLAN[locate(k).wi].deload)last=w;
+  }
+  return {first,last:last!=null?last:lastAny};
+}
+function runLogs(){
+  const out=[];
+  for(const k of sortedKeys()){
+    const e=entry(k);if(TYPES[e.type].kind!=='run')continue;
+    const r=e.log.run||{},d=parseDur(r.dur),x=distIn(r);
+    out.push({key:k,e,dur:d,dist:x,hr:num(r.hr),pace:(d!=null&&x)?d/x:null});
+  }
+  return out;
+}
+function z2base(){const r=runLogs().filter(x=>x.e.type==='Z2'&&x.pace!=null);return r.length?r[0]:null}
+function z2baseText(){const b=z2base();if(!b)return 'Log your first aerobic run.';return `${fmtPace(b.pace)}/${state.settings.units}${b.hr?` · ${b.hr} bpm`:''}`}
+function runChart(runs){
+  const m=ui.runMode,u=state.settings.units;
+  if(m==='z2pace')return lineChart(runs.filter(r=>r.e.type==='Z2'&&r.pace!=null).map(r=>({label:fmtShort(r.e.date),v:r.pace})),{fmt:fmtPace})+`<div class="mute small">Min per ${u}. Lower is faster.</div>`;
+  if(m==='z2hr')return lineChart(runs.filter(r=>r.e.type==='Z2'&&r.hr!=null).map(r=>({label:fmtShort(r.e.date),v:r.hr})),{fmt:v=>Math.round(v)})+`<div class="mute small">Same pace at lower HR means aerobic fitness is improving.</div>`;
+  if(m==='fivek')return lineChart(runs.filter(r=>r.e.type==='TEST5K'&&r.dur!=null).map(r=>({label:fmtShort(r.e.date),v:r.dur})),{fmt:fmtDur});
+  if(m==='circuit')return lineChart(circuitLogs().map(c=>({label:fmtShort(c.e.date),v:c.dur})),{fmt:fmtDur})+'<div class="mute small">Timed HYROX circuits (test weeks). Lower is faster. Weeks 12 and 15 use the same format.</div>';
+  const w=new Array(WEEKS).fill(0);runs.forEach(r=>{w[r.e.loc.wi]+=r.dur||0});
+  return barChart(w,w.map((_,i)=>String(i+1)))+'<div class="mute small">Minutes run per week (week number on the axis).</div>';
+}
+function viewProgress(){
+  const a=adherence(),runs=runLogs(),u=state.settings.units;
+  const totalRun=runs.reduce((s,r)=>s+(r.dur||0),0),totalDist=runs.reduce((s,r)=>s+(r.dist||0),0);
+  const liftDone=sortedKeys().filter(k=>{const e=entry(k);return TYPES[e.type].kind==='lift'&&status(e)==='done'}).length;
+  let h=`<div class="page-title">Progress</div>
+  <div class="grid3" style="margin-top:10px">
+    <div class="stat"><b>${a.pct}%</b><span>On plan (${a.d}/${a.p})</span></div>
+    <div class="stat"><b>${liftDone}</b><span>Lift + circuit sessions</span></div>
+    <div class="stat"><b>${trim(totalDist)}</b><span>${u} run · ${Math.round(totalRun)} min</span></div>
+  </div>`;
+  h+=`<div class="card"><div class="row between"><h3>Lift progression</h3>
+    <select data-ch="chartLift" style="width:auto">${LIFTS.map(l=>`<option value="${l.id}" ${ui.chartLift===l.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select></div>
+    <div class="mute small" style="margin:4px 0 6px">Top logged weight per week.</div>
+    ${lineChart(liftSeries(ui.chartLift))}</div>`;
+  h+=`<div class="card"><h3>Baselines vs latest</h3><div class="mute small" style="margin:4px 0 8px">Baseline defaults to your first logged weight (Week 1). Type a number to override.</div>
+   <table><tr><th>Lift</th><th>Baseline</th><th>Latest</th><th>Δ</th></tr>`;
+  LIFTS.forEach(l=>{
+    const fl=firstLast(l.id),bo=num(state.baselines[l.id]),base=bo!=null?bo:fl.first;
+    const d=(base!=null&&fl.last!=null)?fl.last-base:null;
+    h+=`<tr><td>${esc(l.name.replace(' (per hand)','').replace(' (added lb)',''))}</td>
+      <td><input type="number" inputmode="decimal" step="any" placeholder="${base!=null?trim(base):'–'}" value="${bo!=null?bo:''}" data-in="base" data-id="${l.id}"></td>
+      <td>${fl.last!=null?trim(fl.last):'–'}</td><td style="color:${d>0?'var(--accent)':(d<0?'var(--bad)':'inherit')}">${d==null?'–':(d>0?'+':'')+trim(d)}</td></tr>`;
+  });
+  h+=`</table>
+   <div class="grid2" style="margin-top:12px">
+     <div><label class="f">Recent 5K / 10K (before the plan)</label><input type="text" placeholder="e.g. 10K 54:30" value="${esc(state.baselines.race||'')}" data-in="base" data-id="race"></div>
+     <div><label class="f">Aerobic run baseline (auto, first run)</label><div class="mute" style="padding:9px 0">${z2baseText()}</div></div>
+   </div></div>`;
+  h+=`<div class="card"><div class="row between"><h3>Running & circuit</h3>
+    <select data-ch="runMode" style="width:auto"><option value="z2pace" ${ui.runMode==='z2pace'?'selected':''}>Aerobic run pace</option><option value="z2hr" ${ui.runMode==='z2hr'?'selected':''}>Aerobic run avg HR</option><option value="fivek" ${ui.runMode==='fivek'?'selected':''}>5K times</option><option value="circuit" ${ui.runMode==='circuit'?'selected':''}>HYROX circuit times</option><option value="weekly" ${ui.runMode==='weekly'?'selected':''}>Weekly run minutes</option></select></div>
+    <div style="margin-top:8px">${runChart(runs)}</div></div>`;
+  const body=state.body.slice().sort((a,b)=>a.date<b.date?-1:1);
+  h+=`<div class="card"><h3>Body</h3>
+    <div class="grid3" style="margin-top:10px;align-items:end">
+     <div><label class="f">Date</label><input type="date" id="bDate" value="${fmtKey(new Date())}"></div>
+     <div><label class="f">Bodyweight</label><input type="number" inputmode="decimal" step="any" id="bBw" placeholder="lb"></div>
+     <div><label class="f">Waist</label><input type="number" inputmode="decimal" step="any" id="bWaist" placeholder="in"></div></div>
+    <div style="margin-top:10px"><button class="btn primary" data-act="addBody">Add entry</button></div>
+    <div style="margin-top:10px">${lineChart(body.filter(b=>b.bw!=null).map(b=>({label:fmtShort(pk(b.date)),v:b.bw})))}</div>
+    ${body.length?`<table style="margin-top:8px"><tr><th>Date</th><th>Weight</th><th>Waist</th><th></th></tr>${body.slice().reverse().map(b=>`<tr><td>${fmtShort(pk(b.date))}</td><td>${b.bw!=null?b.bw:'–'}</td><td>${b.waist!=null?b.waist:'–'}</td><td><button class="mini" data-act="delBody" data-d="${b.date}">✕</button></td></tr>`).join('')}</table>`:''}
+  </div>`;
+  return h;
+}
+
+/* ============================================================
+   VIEW: GUIDE (U7)
+   ============================================================ */
+function viewGuide(){
+  return `<div class="page-title">Guide</div>
+  <details open><summary>How the program works</summary>
+    <ul><li>15 weeks, Mon Nov 9, 2026 → Sun Feb 21, 2027. Block 1 = Weeks 1–6 (base, main lifts 4×6). Block 2 = Weeks 7–12 (main lifts 4×5, heavier). Block 3 = Weeks 13–15 (back to 4×6, peak and re-test). Extra weeks you add run in 4-week cycles.</li>
+    <li>Deload weeks: 5, 11, 15 (and every 4th extra week). Test weeks: 6, 12 and 15.</li>
+    <li>Normal week: Mon Lower · Tue Speed (800s) · Wed Upper · Thu Aerobic run · Fri HYROX circuit · Sat Tempo · Sun Rest.</li>
+    <li>Test weeks swap Thu and Fri: timed HYROX circuit on Thursday, an easy run Friday, 5K time trial Saturday.</li>
+    <li>Strength days ≈ 50 min incl. warm-up and mobility. The HYROX circuit ≈ 55 min plus its running. Use Adjust session for 40 or 30 min versions, or to swap a day.</li>
+    <li>Running and circuit volume build gradually: 800s go 3 → 4 → 5 reps, the aerobic run 30 → 55 min (about 3 → 5 mi), tempo 1 → 2 mi, circuit 2 → 3 rounds with round rest 3 min → 90 s.</li></ul></details>
+  <details><summary>Targets and progression</summary><ul>
+    <li><b>Week 1:</b> enter your own weight and reps for every set. Those numbers are your starting point.</li>
+    <li><b>From Week 2:</b> each box shows a target in dim yellow. Type what you actually lift. Leave a box blank and tap the set number to log the target as-is.</li>
+    <li><b>Only sets tapped done count.</b> A done set that hit its reps goes up next time; a set that missed reps holds. A done set with no reps entered does not count as clean.</li>
+    <li><b>Set RPE (optional):</b> 10 = nothing left, 9 = one rep left, 8 = two left. If a set is rated 1 or more above the week's planned RPE (or a 10), it holds next time even though the reps were hit. Blank means not rated.</li>
+    <li><b>Max:</b> each lift can climb by no more than the smaller of 10% or a cap (squat and RDL 15 lb; bench, cable row, leg curl, calf raise and pushdown 10 lb; dumbbell lifts and pull-ups 5 lb), and never less than one step. Typing above it turns the box red.</li>
+    <li><b>Step sizes:</b> barbell lifts 5 lb. Dumbbell lifts use your dumbbell step from Settings (5 lb unless you change it). Cable and machine lifts 2.5–5 lb. Sled 10 lb, sandbag 5 lb.</li>
+    <li><b>Accessories:</b> reps climb to the top of the range (e.g. 10–12), then the weight goes up and reps reset to the bottom.</li>
+    <li><b>Skipped week:</b> if the reference week wasn't logged, the app uses your nearest logged week and holds the weight.</li>
+    <li><b>Special weeks:</b> Week 6 beats Week 3. Week 7 starts at Week 4 weights (4×5). Week 12 beats Week 10. Week 13 starts ~6% under Week 9 (4×6). Deload weeks use 90% of the prior build week.</li>
+    <li>Tap the <b>i</b> on any exercise to see why it got its target.</li>
+    <li>These rules are conservative rules of thumb. How you feel, and any pain, matter more.</li></ul></details>
+  <details><summary>Stations and race weights</summary><ul>
+    <li>Sled push, sled pull, sandbag lunges and farmer's carries go up only after <b>two clean weeks at the same load</b> (every round or carry tapped done, no stops). Then they step up once and hold again.</li>
+    <li>Set your race weights in Settings. Once a station reaches its race weight, the load holds and the goal becomes moving it faster.</li>
+    <li>Race standards (sled loads, sandbag, wall ball) vary by division and can change. Check the current official HYROX rulebook before you enter them.</li></ul></details>
+  <details><summary>HYROX circuit (Fri)</summary><ul>
+    <li>Stations run in race order: SkiErg · sled push · sled pull · burpee broad jumps · row · farmer's carry · sandbag lunges · wall balls. Each round is one "set" of every station.</li>
+    <li><b>Running between stations eases in slowly:</b> none through Week 5, a 200 m run at the start of each round from Week 6, 400 m from Week 8, a second run mid-round from Week 10, 500 m runs in Week 14. Deloads drop back to one short run. Burpee broad jumps join in Week 7.</li>
+    <li>Rounds: 2 in Week 1 and deloads, 3 otherwise. Round rest: 3 min (Block 1) → 2–2.5 min (Block 2) → 90 s (Week 14).</li>
+    <li>Focus on steady movement rather than racing, except in the timed test weeks.</li>
+    <li>Timed tests (Weeks 6, 12, 15): clock running for the whole thing, round rests included. Weeks 12 and 15 use the exact same format. Week 6 has less running, so compare its <b>Stations</b> time.</li>
+    <li>Gym closed: 3 rounds of 1 km run + 20 burpee broad jumps + 20 bodyweight walking lunges + 20 air squats, 2–3 min rest.</li></ul></details>
+  <details><summary>Race clock and focus mode</summary><ul>
+    <li><b>Race clock:</b> the bar above the circuit stays on screen as you scroll. Tap Start, then Split as you finish each run, station and rest. You get a time for each piece plus totals for stations, running and rest. Stop saves the total time. Your splits and totals show at the bottom. Splitting into a round rest starts the rest timer.</li>
+    <li>The clock keeps the right time after a screen lock or app switch. iPhone web apps can't vibrate or beep in the background.</li>
+    <li><b>Focus mode</b> (lift and circuit days) shows one exercise, one superset or one circuit round at a time with big Next and Prev buttons. It logs exactly like the normal view.</li></ul></details>
+  <details><summary>Early deload</summary><ul>
+    <li>The app suggests making next week a deload if your last 2 lift sessions both had missed reps on squat or bench, or both had session RPE 9+ on under 6 h of sleep, or your squat and bench sets were rated 1.5+ RPE above plan on average.</li>
+    <li>"Make next week a deload" uses 90% of your last build-week loads with fewer sets, a 2-round circuit and easy runs. The week after picks up from your last build week. Cancel it from the Plan screen before you log anything in it.</li></ul></details>
+  <details><summary>Warm-up sets</summary><ul>
+    <li>Box squat and bench: ~40% × 8, 60% × 5, 80% × 3 of your first working weight, plus a 90% single in the hardest weeks (RPE 8–9).</li>
+    <li>Romanian deadlift: ~50% × 8, 75% × 5.</li>
+    <li>30-min days use only the last two ramp sets. Barbell warm-ups never go below the 45 lb bar.</li></ul></details>
+  <details><summary>Session length: full, 40 and 30 min</summary><ul>
+    <li><b>Lifts, 40 min:</b> shorter warm-up and mobility, main-lift rest 2–2.5 min, calf raise + plank and the triceps/farmer finisher are cut.</li>
+    <li><b>Lifts, 30 min:</b> fewer sets on every lift, main-lift rest 90 s–2 min, leg curl and shoulder press also cut.</li>
+    <li><b>HYROX circuit:</b> 40 and 30 min both do 2 rounds with at most one 200 m run. 30 min also cuts round rest to 45 s and drops burpee broad jumps.</li>
+    <li><b>Runs, 40 min:</b> aerobic 35 min, 800s capped at 4, tempo 1.5 mi. <b>30 min:</b> aerobic 25 min, 3 × 800, tempo 1 mi.</li>
+    <li>The main lifts and the mobility check are never cut.</li></ul></details>
+  <details><summary>Run types and pace targets</summary><ul>
+    <li>Pace targets come from your latest 5K test in the app, or the best recent 5K you enter in Settings until you've run a test.</li>
+    <li><b>Speed (Tue):</b> 10 min easy, 800 m repeats at about your 5K pace with 2 min easy jog/walk between, 10 min cooldown.</li>
+    <li><b>Aerobic (Thu) and easy runs:</b> conversational, roughly 75–135 s/mi slower than 5K pace. The talk test and heart rate beat the watch.</li>
+    <li><b>Tempo (Sat):</b> 1 mi (about 1.5 km) easy, tempo at about 20–35 s/mi slower than 5K pace (comfortably hard), 1 mi easy.</li>
+    <li><b>5K time trial (Weeks 6, 12, 15):</b> same course or treadmill setting each time so times compare.</li>
+    <li>These pace offsets are common rules of thumb, not a lab test.</li></ul></details>
+  <details><summary>Backups and safety</summary><ul>
+    <li>Your log lives only in this phone's browser. A reminder to export appears once a month. Email the file to yourself or save it to cloud storage.</li>
+    <li>Import shows how many days a backup holds before it replaces anything, and Settings → Undo last import puts your previous data back.</li>
+    <li>When the app updates, it first keeps a copy of your data from before the update (Settings → Backup).</li>
+    <li>Keep using the same home-screen icon and web address. Saved data belongs to that exact address.</li></ul></details>
+  <details><summary>Fueling, sleep, weather</summary><ul>
+    <li>Small carb snack before early sessions (banana, toast, or a bar). Hydrate before the circuit and runs.</li>
+    <li>Spread protein across meals and prioritize sleep. Short sleep means lower intensity, not skipping.</li>
+    <li>Dark or icy days: reflective vest, light, layers, a treadmill fallback, and a longer warm-up in the cold.</li></ul></details>
+  <details><summary>Rules and notes</summary><ul>
+    <li>Missed day: skip it, do not stack sessions. If you miss a lift, move it to Sunday and keep the rest of the week as planned.</li>
+    <li>Hard conditioning never goes the day before Monday legs: Sunday is always rest.</li>
+    <li>Friday's circuit is followed by Saturday's tempo. If your legs are heavy, run the tempo at the slow end of the range.</li>
+    <li>Sharp or joint pain: stop that movement and swap it. Ordinary soreness: carry on and watch the next session's RPE.</li>
+    <li>Week 15 Sunday: re-test baselines, then add another cycle if you want to continue.</li></ul></details>`;
+}
+
+/* ============================================================
+   VIEW: SETTINGS / DATA
+   ============================================================ */
+function readSlot(k){try{const v=JSON.parse(localStorage.getItem(k));return v&&v.data?v:null}catch(e){return null}}
+function viewData(){
+  const s=state.settings,rw=s.rw||{};
+  const rwIn=(k,label,ph)=>`<div><label class="f">${label}</label><input type="number" inputmode="decimal" step="any" placeholder="${ph}" value="${esc(rw[k]!=null?rw[k]:'')}" data-in="rw" data-k="${k}"></div>`;
+  const snap=readSlot(SNAP),undo=readSlot(UNDO);
+  const P=paces();
+  return `<div class="page-title">Settings</div>
+  <div class="sec">Race</div>
+  <div class="card"><div class="grid2">
+    <div><label class="f">Race date</label><input type="date" value="${esc(s.raceDate||'')}" data-in="setting" data-f="raceDate"></div>
+    <div><label class="f">Best recent 5K (mm:ss)</label><input type="text" inputmode="numeric" placeholder="e.g. 24:30" value="${esc(s.best5k||'')}" data-in="setting" data-f="best5k"></div></div>
+    <div class="mute small" style="margin-top:8px">The race date shows a countdown at the top. The 5K time sets your run pace targets until you log a 5K test in the app.${P?` Now using ${esc(P.src)} (${fmtDur(P.five)}).`:''}</div></div>
+  <div class="sec">Race weights & equipment</div>
+  <div class="card"><div class="grid2">
+    ${rwIn('push','Sled push (load added, lb)','lb')}${rwIn('pull','Sled pull (load added, lb)','lb')}
+    ${rwIn('bag','Sandbag lunges (lb)','lb')}${rwIn('farm',"Farmer's carry (lb each hand)",'lb')}
+    ${rwIn('wb','Wall ball (lb)','lb')}
+    <div><label class="f">Dumbbell step</label><select data-ch="dbStep"><option value="5" ${s.dbStep!==2.5?'selected':''}>5 lb (most gyms)</option><option value="2.5" ${s.dbStep===2.5?'selected':''}>2.5 lb</option></select></div></div>
+    <div class="mute small" style="margin-top:8px">Station loads stop going up once they reach these. Enter them the way you log them in the app. Race standards differ by division and can change, so check the current official HYROX rulebook. The dumbbell step sets how dumbbell targets (lunges, shoulder press, carries) go up.</div></div>
+  <div class="sec">App</div>
+  <div class="card">
+    <div class="sw"><span>Auto-start rest timer when a set is checked</span><input type="checkbox" data-ch="autoTimer" ${s.autoTimer?'checked':''}></div>
+    <div class="sw"><span>Keep screen on (workout mode)</span><input type="checkbox" data-ch="wake" ${s.wake?'checked':''}></div>
+    <div class="sw"><span>Distance units</span><select data-ch="units" style="width:auto"><option value="mi" ${s.units==='mi'?'selected':''}>Miles</option><option value="km" ${s.units==='km'?'selected':''}>Kilometers</option></select></div>
+  </div>
+  <div class="card"><h3>Rest timer</h3><div class="row" style="margin-top:10px">
+    ${[60,90,120,150,180].map(n=>`<button class="btn" data-act="timer" data-s="${n}">${n>=120?(n/60)+' min':n+' s'}</button>`).join('')}</div></div>
+  <div class="sec">Backup</div>
+  <div class="card">
+    <div class="mute small" style="margin:0 0 10px">Data is stored in this browser only. Export a backup now and then, and to move between devices.${s.lastExport?` Last export: ${fmtShort(new Date(s.lastExport))}, ${new Date(s.lastExport).getFullYear()}.`:' No export yet.'}</div>
+    <div class="row"><button class="btn primary" data-act="export">Export backup</button>
+    <button class="btn" data-act="importPick">Import backup</button>
+    <input type="file" id="importFile" accept="application/json,.json" style="display:none"></div>
+    ${undo?`<div class="row" style="margin-top:10px"><button class="btn" data-act="undoImport">Undo last import</button><span class="mute small">from ${fmtShort(new Date(undo.at))}</span></div>`:''}
+    ${snap?`<div class="row" style="margin-top:10px"><button class="btn" data-act="restoreSnap">Restore pre-update copy</button><span class="mute small">saved ${fmtShort(new Date(snap.at))}</span></div>`:''}
+  </div>
+  <div class="card"><h3>Danger zone</h3><div style="margin-top:10px"><button class="btn danger" data-act="reset">Erase all logged data</button></div></div>
+  <div class="mute small" style="text-align:center;margin-top:16px">HYROX Trainer · plan started Nov 9, 2026 · version ${APPV}</div>`;
+}
+
+/* ============================================================
+   RENDER + NAV
+   ============================================================ */
+const $=s=>document.querySelector(s);
+const $app=document.getElementById('app');
+const NAV=[
+ ['day','Today','<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>'],
+ ['plan','Plan','<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'],
+ ['progress','Progress','<svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/></svg>'],
+ ['guide','Guide','<svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></svg>'],
+ ['data','Settings','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>']
+];
+function headBadge(){
+  const rd=state.settings.raceDate,t=fmtKey(new Date());
+  if(rd&&/^\d{4}-\d{2}-\d{2}$/.test(rd)){
+    const days=Math.round((pk(rd)-pk(t))/864e5);
+    if(days>0)return `<div class="badge">${days}<small>day${days>1?'s':''} to race</small></div>`;
+    if(days===0)return `<div class="badge">Race<small>day</small></div>`;
+  }
+  const loc=locate(t);
+  return loc?`<div class="badge dim">Wk ${PLAN[loc.wi].n}<small>of ${WEEKS}</small></div>`:'';
+}
+function render(){
+  const y=window.scrollY;
+  const views={day:viewDay,plan:viewPlan,progress:viewProgress,guide:viewGuide,data:viewData};
+  $app.innerHTML=`<div class="topbar"><div class="brand">HYROX <i>Trainer</i><small>STRENGTH · RUNNING · STATIONS</small></div>${headBadge()}</div>`+views[ui.view]();
+  $('#nav').innerHTML=NAV.map(n=>`<button class="${ui.view===n[0]?'on':''}" data-act="nav" data-v="${n[0]}">${n[2]}${n[1]}</button>`).join('');
+  window.scrollTo(0,y);
+}
+
+/* ============================================================
+   ALWAYS-CURRENT DATE + RACE CLOCK TICK
+   ============================================================ */
+let lastToday=fmtKey(new Date());
+function tickClock(){
+  const t=fmtKey(new Date());
+  if(t!==lastToday){
+    const wasToday=ui.date===lastToday;
+    lastToday=t;
+    if(wasToday||ui.date<keyAt(0,FIRST_DI))initDate();
+    render();
+  }
+}
+setInterval(tickClock,1000);
+setInterval(()=>{const el=document.getElementById('rcTime');if(!el)return;const l=state.logs[ui.date];const c=l&&l.clock;if(c&&c.t0!=null&&c.end==null)el.textContent=fmtMs(clockEl(c))},250);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tickClock()});
+window.addEventListener('focus',tickClock);
+window.addEventListener('pageshow',tickClock);
+
+/* ============================================================
+   TIMER
+   ============================================================ */
+let timer={end:0,iv:null,hide:null},actx=null;
+function ctx(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}return actx}
+function startTimer(sec){
+  ctx();clearInterval(timer.iv);clearTimeout(timer.hide);
+  timer.end=Date.now()+sec*1000;
+  $('#timer').className='show';tick();timer.iv=setInterval(tick,250);
+}
+function tick(){
+  const rem=Math.ceil((timer.end-Date.now())/1000);
+  if(rem<=0){clearInterval(timer.iv);$('#timerTime').textContent='Go!';$('#timer').className='show done';beep();timer.hide=setTimeout(stopTimer,6000);return}
+  $('#timerTime').textContent=Math.floor(rem/60)+':'+pad(rem%60);
+}
+function stopTimer(){clearInterval(timer.iv);clearTimeout(timer.hide);$('#timer').className=''}
+function beep(){
+  try{const c=ctx();[0,.25,.5].forEach(t=>{const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.2;o.start(c.currentTime+t);o.stop(c.currentTime+t+.15)})}catch(e){}
+  if(navigator.vibrate)navigator.vibrate([200,100,200]);
+}
+let wl=null;
+async function setWake(on){
+  try{if(on&&'wakeLock' in navigator){wl=await navigator.wakeLock.request('screen')}else if(wl){await wl.release();wl=null}}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(state.settings.wake&&document.visibilityState==='visible')setWake(true)});
+document.documentElement.dataset.theme='dark';
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+function download(name,text){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+function ensureSet(id,i){
+  const l=L(ui.date);l.ex=l.ex||{};
+  const x=(l.ex[id]=l.ex[id]||{sets:[]});x.sets=x.sets||[];
+  while(x.sets.length<=i)x.sets.push({});
+  if(!x.sets[i])x.sets[i]={};
+  return x.sets[i];
+}
+function findItem(e,id){return buildLift(e).concat(buildRun(e).items).find(x=>x.id===id)}
+function refreshWarm(id){
+  const e=entry(ui.date);if(!e)return;
+  const it=buildLift(e).find(x=>x.id===id);if(!it||!it.warm)return;
+  const box=document.getElementById('wu_'+id),inp=document.getElementById('w_'+id+'_0');
+  if(!box||!inp)return;
+  const W=num(inp.value)!=null?num(inp.value):num(inp.placeholder);
+  box.innerHTML=warmHtml(it,e,W);
+}
+function restoreRaw(raw,msg){
+  try{const s=JSON.parse(raw);if(!s||typeof s.logs!=='object')throw 0;
+    state=merged(s);state.appv=APPV;save();rebuildPlan();initDate();render();alert(msg)}
+  catch(e){alert('That copy could not be read.')}
+}
+const H={
+  nav:t=>{ui.view=t.dataset.v;ui.focus=null;render();window.scrollTo(0,0)},
+  goto:t=>{ui.date=t.dataset.d;ui.view='day';ui.focus=null;render()},
+  today:()=>{initDate();ui.focus=null;render()},
+  weekNav:t=>{const e=entry(ui.date),wi=Math.max(0,Math.min(WEEKS-1,e.loc.wi+Number(t.dataset.d)));
+    ui.date=keyAt(wi,e.loc.di);if(ui.date<keyAt(0,FIRST_DI))ui.date=keyAt(0,FIRST_DI);render()},
+  status:t=>{const l=L(ui.date),s=t.dataset.s;l.status=l.status===s?undefined:s;if(!l.status)delete l.status;save();render()},
+  chk:t=>{const l=L(ui.date);l.chk=l.chk||{};l.chk[t.dataset.id]=!l.chk[t.dataset.id];save();render()},
+  wu:t=>{const l=L(ui.date);l.wu=l.wu||{};l.wu[t.dataset.k]=!l.wu[t.dataset.k];save();render()},
+  set:t=>{
+    const id=t.dataset.id,i=Number(t.dataset.i),s=ensureSet(id,i);
+    const w=document.getElementById(`w_${id}_${i}`),r=document.getElementById(`r_${id}_${i}`);
+    const marking=!s.d;
+    if(w){if(marking&&w.value===''&&t.dataset.tw)w.value=t.dataset.tw;s.w=w.value}   // P5: blank box logs the target
+    if(r){if(marking&&r.value===''&&t.dataset.tr)r.value=t.dataset.tr;s.r=r.value}
+    s.d=!s.d;save();render();
+    if(s.d&&state.settings.autoTimer&&Number(t.dataset.rest)>0)startTimer(Number(t.dataset.rest));
+  },
+  copy:t=>{
+    const id=t.dataset.id,w0=document.getElementById(`w_${id}_0`),r0=document.getElementById(`r_${id}_0`);
+    const e=entry(ui.date),it=findItem(e,id);if(!it)return;
+    const wv=w0?w0.value:'',rv=r0?r0.value:'';
+    if(wv===''&&rv===''){alert('Type a weight or reps in set 1 first.');return}
+    for(let i=1;i<it.sets;i++){const s=ensureSet(id,i);if(s.d)continue;if(wv!=='')s.w=wv;if(rv!=='')s.r=rv}
+    const s0=ensureSet(id,0);if(wv!=='')s0.w=wv;if(rv!=='')s0.r=rv;
+    save();render();
+  },
+  info:t=>{const id=t.dataset.id;ui.info[id]=!ui.info[id];const b=document.getElementById('inf_'+id);if(b)b.classList.toggle('open',!!ui.info[id]);t.classList.toggle('on',!!ui.info[id])},
+  focus:()=>{ui.focus=0;render();window.scrollTo(0,0)},
+  focusExit:()=>{ui.focus=null;render()},
+  fnext:()=>{ui.focus++;render();window.scrollTo(0,0)},
+  fprev:()=>{ui.focus=Math.max(0,ui.focus-1);render();window.scrollTo(0,0)},
+  focusDone:()=>{ui.focus=null;render();const c=document.getElementById('complete');if(c)c.scrollIntoView({block:'center'})},
+  rcStart:()=>{ctx();const l=L(ui.date);l.clock={t0:Date.now(),sp:[],end:null};save();render()},
+  rcSplit:()=>{
+    const e=entry(ui.date),l=L(ui.date),c=l.clock;if(!c||c.t0==null||c.end!=null)return;
+    const segs=hxSegments(e),el=Date.now()-c.t0;c.sp=c.sp||[];c.sp.push(el);
+    if(c.sp.length>=segs.length){c.end=el;l.run=l.run||{};if(!l.run.dur)l.run.dur=fmtMs(el)}
+    else{const nx=segs[c.sp.length];if(nx&&nx.k==='rest')startTimer(hxCfg(e).rest)}
+    save();render();
+  },
+  rcStop:()=>{const l=L(ui.date),c=l.clock;if(!c||c.t0==null)return;c.end=Date.now()-c.t0;l.run=l.run||{};if(!l.run.dur)l.run.dur=fmtMs(c.end);save();render()},
+  rcReset:()=>{if(!confirm('Reset the race clock and its splits? The total time box is kept.'))return;const l=L(ui.date);delete l.clock;save();render()},
+  earlyDeload:t=>{const n=Number(t.dataset.n);if(weekHasLogs(n)){alert('That week already has logged sessions.');return}
+    state.deloads=(state.deloads||[]).filter(x=>x!==n).concat([n]);save();rebuildPlan();render()},
+  cancelDeload:t=>{const n=Number(t.dataset.n);if(weekHasLogs(n))return;if(!confirm(`Cancel the early deload in Week ${n}?`))return;
+    state.deloads=(state.deloads||[]).filter(x=>x!==n);const loc=locate(fmtKey(new Date()));if(loc)state.fatigueDismiss=PLAN[loc.wi].n;save();rebuildPlan();render()},
+  fatigueDismiss:t=>{state.fatigueDismiss=Number(t.dataset.n);save();render()},
+  bkSnooze:()=>{state.settings.bkSnooze=Date.now();save();render()},
+  timer:t=>startTimer(Number(t.dataset.s)),
+  timerStop:()=>stopTimer(),
+  timerAdd:()=>{if($('#timer').classList.contains('done')){startTimer(30)}else{timer.end+=30000;tick()}},
+  addWeeks:t=>{state.extra=Math.min(60,(state.extra||0)+Number(t.dataset.n));save();rebuildPlan();render()},
+  removeWeek:()=>{
+    if(!state.extra)return;
+    if(!confirm('Remove the last added week? Anything logged in that week will be hidden (it stays in your data if you add the week back).'))return;
+    state.extra--;save();rebuildPlan();if(ui.date>fmtKey(END))ui.date=fmtKey(END);render();
+  },
+  addBody:()=>{
+    const d=$('#bDate').value,bw=num($('#bBw').value),wa=num($('#bWaist').value);
+    if(!d||(bw==null&&wa==null))return;
+    state.body=state.body.filter(b=>b.date!==d);state.body.push({date:d,bw,waist:wa});save();render();
+  },
+  delBody:t=>{state.body=state.body.filter(b=>b.date!==t.dataset.d);save();render()},
+  export:()=>{state.settings.lastExport=Date.now();save();download(`hyrox-trainer-backup-${fmtKey(new Date())}.json`,JSON.stringify(state,null,2));render()},
+  importPick:()=>$('#importFile').click(),
+  undoImport:()=>{const u=readSlot(UNDO);if(!u)return;if(!confirm('Put back the data you had before the last import? The data on this device now will be replaced.'))return;
+    restoreRaw(u.data,'Restored your data from before the import.');try{localStorage.removeItem(UNDO)}catch(e){}render()},
+  restoreSnap:()=>{const s=readSlot(SNAP);if(!s)return;if(!confirm(`Restore the copy saved before the last app update (${fmtShort(new Date(s.at))})? Anything logged since then will be replaced. Export a backup first if unsure.`))return;
+    try{localStorage.setItem(UNDO,JSON.stringify({at:Date.now(),data:JSON.stringify(state)}))}catch(e){}
+    restoreRaw(s.data,'Restored the pre-update copy. Settings → Undo last import can reverse this.')},
+  reset:()=>{if(confirm('Erase ALL logged data on this device? This cannot be undone.')){state=defaults();state.appv=APPV;save();rebuildPlan();initDate();render()}}
+};
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-act]');if(t&&!t.disabled&&H[t.dataset.act])H[t.dataset.act](t,ev)});
+document.addEventListener('toggle',ev=>{const d=ev.target;if(d&&d.dataset&&d.dataset.k)ui.open[d.dataset.k]=d.open},true);
+
+const IN={
+  sw:t=>{ensureSet(t.dataset.id,Number(t.dataset.i)).w=t.value;save();
+    const m=num(t.dataset.max),v=num(t.value);t.classList.toggle('over',m!=null&&v!=null&&v>m+1e-9);
+    if(t.dataset.i==='0')refreshWarm(t.dataset.id);refreshHint(t.dataset.id)},
+  sr:t=>{ensureSet(t.dataset.id,Number(t.dataset.i)).r=t.value;save();refreshHint(t.dataset.id)},
+  var:t=>{const l=L(ui.date);l.vars=l.vars||{};l.vars[t.dataset.id]=t.value;save()},
+  run:t=>{const l=L(ui.date);l.run=l.run||{};l.run[t.dataset.f]=t.value;if(t.dataset.f==='dist')l.run.u=state.settings.units;save();const c=$('#runCalc');if(c)c.innerHTML=runCalcText(l.run)},
+  field:t=>{const l=L(ui.date);l[t.dataset.f]=t.value;save()},
+  base:t=>{if(t.value==='')delete state.baselines[t.dataset.id];else state.baselines[t.dataset.id]=t.dataset.id==='race'?t.value:num(t.value);save()},
+  setting:t=>{state.settings[t.dataset.f]=t.value.trim();save()},
+  rw:t=>{if(t.value==='')delete state.settings.rw[t.dataset.k];else state.settings.rw[t.dataset.k]=num(t.value);save()}
+};
+document.addEventListener('input',ev=>{const t=ev.target;if(t.dataset&&t.dataset.in&&IN[t.dataset.in])IN[t.dataset.in](t)});
+function summarize(s){
+  const ks=Object.keys(s.logs||{}).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&Object.keys(s.logs[k]||{}).length).sort();
+  return {n:ks.length,from:ks[0],to:ks[ks.length-1]};
+}
+document.addEventListener('change',ev=>{
+  const t=ev.target;
+  if(t.dataset&&(t.dataset.in==='base'||t.dataset.in==='setting'||t.dataset.in==='rw')){render();return}
+  if(t.id==='importFile'){
+    const f=t.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{try{const s=JSON.parse(r.result);if(!s||typeof s.logs!=='object')throw 0;
+      const sm=summarize(s);
+      const msg=sm.n?`This backup holds ${sm.n} logged day${sm.n>1?'s':''} (${fmtShort(pk(sm.from))} – ${fmtShort(pk(sm.to))}, ${pk(sm.to).getFullYear()}).`:'This backup has no logged days.';
+      if(confirm(msg+'\n\nReplace the data on this device with it? Your current data is kept, so you can undo from Settings.')){
+        try{localStorage.setItem(UNDO,JSON.stringify({at:Date.now(),data:JSON.stringify(state)}))}catch(e){}
+        state=merged(s);state.appv=APPV;save();rebuildPlan();initDate();render()}}
+      catch(e){alert('That file is not a valid backup.')}};
+    r.readAsText(f);t.value='';return;
+  }
+  const c=t.dataset&&t.dataset.ch;if(!c)return;
+  if(c==='swap'){const l=L(ui.date),e=entry(ui.date);if(t.value===e.day.t)delete l.type;else l.type=t.value;save();render()}
+  else if(c==='dur'){const l=L(ui.date);if(t.value==='full')delete l.dur;else l.dur=t.value;save();render()}
+  else if(c==='skip'){const l=L(ui.date);l.skip=l.skip||{};l.skip[t.dataset.id]=t.checked;save()}
+  else if(c==='srpe'){const s=ensureSet(t.dataset.id,Number(t.dataset.i));if(t.value==='')delete s.e;else s.e=Number(t.value);t.classList.toggle('blank',t.value==='');save()}
+  else if(c==='rpe'){L(ui.date).rpe=t.value;save()}
+  else if(c==='chartLift'){ui.chartLift=t.value;render()}
+  else if(c==='runMode'){ui.runMode=t.value;render()}
+  else if(c==='autoTimer'){state.settings.autoTimer=t.checked;save()}
+  else if(c==='wake'){state.settings.wake=t.checked;save();setWake(t.checked)}
+  else if(c==='units'){state.settings.units=t.value;save()}
+  else if(c==='dbStep'){state.settings.dbStep=Number(t.value)===2.5?2.5:5;save();render()}
+});
+
+render();
+if(state.settings.wake)setWake(true);
+/* D3: offline support. Network first, so users always get the newest version when online. */
+if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
